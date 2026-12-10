@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HotShare</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230EA5E9'/%3E%3Ccircle cx='150' cy='300' r='48' fill='%23fff'/%3E%3Ccircle cx='362' cy='212' r='48' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--text:#0F172A;--sub:#64748B;--line:#E2E8F0;--brand:#0EA5E9;--brand2:#14B8A6;--ok:#10B981;--warn:#F59E0B;--bad:#F43F5E;--r:18px}
+:root[data-t=dark]{--bg:#0B1220;--card:#111A2E;--text:#E5EDF8;--sub:#8FA0BC;--line:#1E2A44}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Segoe UI","Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.7;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+#splash{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:50;transition:opacity .35s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .nm{font-weight:800;font-size:22px;letter-spacing:.5px;opacity:0;animation:fade .5s .9s forwards}
+.lg .n1,.lg .n2{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.lg .n1{animation-delay:.1s}.lg .n2{animation-delay:.3s}
+.lg .pth{stroke-dasharray:200;stroke-dashoffset:200;animation:draw .5s .45s ease-out forwards}
+.lg .dt{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .35s .85s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{transform:scale(1)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+#app{max-width:520px;margin:0 auto;min-height:100%;padding:16px 16px 92px;opacity:0}
+#app.show{opacity:1;transition:opacity .3s}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+header h1{font-size:19px;font-weight:800;flex:1}
+.pill{padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;background:var(--line);color:var(--sub)}
+.pill.ok{background:#10B98122;color:var(--ok)}.pill.warn{background:#F59E0B22;color:var(--warn)}.pill.bad{background:#F43F5E22;color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin-bottom:6px}.sub{color:var(--sub);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.bad{background:var(--bad)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;cursor:pointer;color:var(--sub);font-weight:600}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px #0002}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin-bottom:10px;direction:ltr;text-align:center;font-size:18px;letter-spacing:2px}
+input[type=text]::placeholder{letter-spacing:0;font-size:14px;color:var(--sub)}
+label.l{display:block;font-size:12px;color:var(--sub);margin:4px 0}
+.stages li{list-style:none;display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--sub)}
+.stages li.on{color:var(--text);font-weight:700}.stages li.done{color:var(--ok)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}.on .dot{background:var(--brand);animation:pulse 1s infinite}.done .dot{background:var(--ok)}
+@keyframes pulse{50%{opacity:.35}}
+.big{text-align:center;padding:10px 0}.big .ring{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#10B98118;border:3px solid var(--ok)}
+.big.warn .ring{background:#F59E0B18;border-color:var(--warn)}.big.bad .ring{background:#F43F5E18;border-color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}.stat b{display:block;font-size:17px;direction:ltr;text-align:start}
+.bars{display:inline-flex;gap:3px;align-items:flex-end;height:16px;vertical-align:middle}.bars i{width:4px;background:var(--line);border-radius:2px}.bars i.on{background:var(--ok)}
+canvas.ch{width:100%;height:70px;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:160px;border:0;background:none;padding:8px 4px;border-radius:12px;cursor:pointer;color:var(--sub);font-weight:600;font-size:12px}
+nav button.on{color:var(--brand);background:#0EA5E914}
+nav svg{display:block;margin:0 auto 2px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sw:last-child{border:0}
+.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw input:checked{background:var(--brand)}.sw input:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked:after{inset-inline-start:21px}
+select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}details p,details ol{margin:6px 0 4px;color:var(--sub);font-size:13px}details ol{padding-inline-start:20px}details li{margin:3px 0}
+mark{background:#F59E0B44;color:inherit;border-radius:3px}
+video{width:100%;border-radius:14px;background:#000;max-height:260px;object-fit:cover}
+.err{background:#F43F5E14;border:1px solid #F43F5E55;color:var(--text);border-radius:12px;padding:12px;margin:8px 0;font-size:13px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><svg class="lg" width="120" height="120" viewBox="0 0 512 512"><defs><linearGradient id="sg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><path class="pth" d="M196 300C282 300 230 212 316 212" fill="none" stroke="url(#sg)" stroke-width="24" stroke-linecap="round"/><circle class="n1" cx="150" cy="300" r="48" fill="url(#sg)"/><circle class="n2" cx="362" cy="212" r="48" fill="url(#sg)"/><circle class="dt" cx="256" cy="256" r="17" fill="#34D399" stroke="var(--bg)" stroke-width="8"/></svg><div class="nm">HotShare</div></div>
+
+<div id="app">
+<header>
+  <svg width="34" height="34" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#sg)"/><path d="M196 300C282 300 230 212 316 212" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><circle cx="150" cy="300" r="48" fill="#fff"/><circle cx="362" cy="212" r="48" fill="#fff"/><circle cx="256" cy="256" r="17" fill="#34D399" stroke="#fff" stroke-width="8"/></svg>
+  <h1>HotShare</h1><span id="pill" class="pill"></span>
+</header>
+
+<main id="v-home"></main>
+<main id="v-guide" class="hidden"></main>
+<main id="v-set" class="hidden"></main>
+</div>
+<nav id="nav"></nav>
+<script src="/jsQR.js"></script>
+<script>
+const TOKEN="__TOKEN__";
+const D={
+fa:{home:"اتصال",guide:"راهنما",set:"تنظیمات",idle:"آماده",connecting:"در حال اتصال",connected:"متصل",reconnecting:"اتصال مجدد",failed:"خطا",
+ title:"دریافت اینترنت VPN",intro:"اینترنت VPN یک گوشی HotShare را روی این کامپیوتر استفاده کن.",
+ qr:"QR",code:"کد و IP",link:"لینک",openCam:"باز کردن دوربین",stopCam:"بستن دوربین",camHint:"QR نمایش‌داده‌شده روی گوشی میزبان را جلوی دوربین بگیر.",
+ camDenied:"دسترسی دوربین داده نشد. در ویندوز: Settings ← Privacy & security ← Camera را باز کن و دسترسی برنامه‌های دسکتاپ را روشن کن؛ یا به‌جای QR از «کد و IP» استفاده کن.",
+ noCam:"دوربینی پیدا نشد. از «کد و IP» یا «لینک» استفاده کن.",
+ codeLbl:"کد ۸ رقمی گوشی میزبان",ipLbl:"IP گوشی (اختیاری — اگر خالی باشد خودکار پیدا می‌شود)",connect:"اتصال",pasteLbl:"لینک hotshare:// را اینجا بچسبان",
+ last:"اتصال به آخرین گوشی",forget:"فراموش‌کردن آخرین اتصال",
+ s_FIND:"پیدا کردن گوشی",s_VERIFY:"بررسی کد",s_TUNNEL:"ساخت مسیر و تنظیم ویندوز",
+ okTitle:"اینترنت VPN فعال است",okSub:"برنامه‌های سازگار با پروکسی ویندوز از VPN گوشی استفاده می‌کنند.",
+ down:"دانلود",up:"آپلود",ping:"تأخیر",total:"مصرف این نشست",duration:"مدت اتصال",quality:"کیفیت",
+ q:["ضعیف","متوسط","خوب","عالی"],test:"آزمایش اینترنت و سرعت",testing:"در حال آزمایش…",disconnect:"قطع اتصال",
+ proxyOn:"پروکسی ویندوز روی ۱۲۷.۰.۰.۱ تنظیم شد و با قطع اتصال به حالت قبل برمی‌گردد.",proxyOff:"تنظیم خودکار پروکسی خاموش است؛ پروکسی را دستی روی ۱۲۷.۰.۰.۱ و پورت زیر بگذار:",
+ recon:"ارتباط با گوشی قطع شد؛ تلاش مجدد (مرحله {n}). تا برقراری مجدد، برنامه‌ها به‌جای عبور مستقیم، خطا می‌گیرند تا ترافیک بیرون از VPN نرود.",
+ denied:"میزبان بعضی درخواست‌ها را رد کرد. روی گوشی میزبان، این دستگاه را تأیید کن یا سقف حجم/مسدودی را بررسی کن.",
+ tOK:"اینترنت واقعی در دسترس است",tExit:"IP خروجی VPN",tCountry:"کشور خروجی",tSpeed:"سرعت دانلود",tPing:"پینگ",tNo:"اینترنتی از مسیر گوشی نرسید. VPN گوشی میزبان را بررسی کن (وصل بودن و داشتن اینترنت).",tApproval:"میزبان هنوز این دستگاه را تأیید نکرده است. روی گوشی میزبان «اجازه» را بزن.",
+ tryAgain:"تلاش دوباره",why:"علت",fix:"راه‌حل",
+ E:{NO_NETWORK:["این کامپیوتر به هیچ شبکه‌ای وصل نیست.","به وای‌فای هات‌اسپات گوشی وصل شو (یا USB tethering را روشن کن) و دوباره تلاش کن."],
+ HOST_NOT_FOUND:["گوشی میزبان در شبکه پیدا نشد (یا کد اشتباه است — چهار رقم اول کد، پورت را تعیین می‌کند).","مطمئن شو هر دو دستگاه در یک شبکه‌اند و روی گوشی «شروع اشتراک» فعال است. کد را دوباره بررسی کن یا IP گوشی را وارد کن."],
+ WRONG_CODE:["کد اشتباه است یا میزبان کدش را عوض کرده.","کد جدید را از صفحه‌ی گوشی میزبان بخوان و دوباره وارد کن."],
+ HOST_STOPPED:["گوشی میزبان دیگر پاسخ نمی‌دهد؛ احتمالاً اشتراک متوقف شده یا VPN/برنامه بسته شده است.","روی گوشی HotShare را باز کن و اشتراک را دوباره شروع کن، سپس اینجا «اتصال» را بزن."],
+ WIFI_LOST:["اتصال این کامپیوتر به شبکه قطع شد و بازگشت نکرد.","اتصال وای‌فای/USB را بررسی کن و دوباره وصل شو."],
+ ENGINE:["پورت محلی برنامه اشغال است یا باز نشد.","در تنظیمات یک پورت محلی دیگر انتخاب کن."],
+ PROXY_FAILED:["ویندوز اجازه‌ی تغییر تنظیمات پروکسی نداد.","پروکسی را دستی تنظیم کن (راهنما ← مشکلات رایج)."]},
+ setT:"تنظیمات",sConn:"اتصال",sProxy:"تنظیم خودکار پروکسی ویندوز",sProxyD:"اگر خاموش باشد باید پروکسی را خودت دستی بگذاری.",sAuto:"اتصال مجدد خودکار",sAutoD:"با قطع‌شدن وای‌فای یا تغییر IP گوشی، با فاصله‌ی زمانی منطقی دوباره تلاش می‌کند.",sPort:"پورت پروکسی محلی",
+ sLook:"ظاهر",sLang:"زبان",sTheme:"پوسته",themes:{system:"سیستم",light:"روشن",dark:"تاریک"},
+ sSec:"امنیت و داده",sSecD:"کد اتصال با رمزنگاری ویندوز (DPAPI) فقط برای همین کاربر ذخیره می‌شود. پروکسی محلی فقط روی 127.0.0.1 گوش می‌دهد.",
+ sSupport:"پشتیبانی",report:"ذخیره‌ی گزارش عیب‌یابی",reportD:"گزارش فنی بدون کد و رمز؛ برای ارسال به پشتیبانی.",tut:"نمایش آموزش اول‌اجرا",
+ about:"درباره",aboutT:"نسخه {v} — فقط ابزار دریافت اتصال از HotShare. بستن پنجره = قطع اتصال و برگرداندن تنظیمات شبکه.",quit:"قطع و خروج",
+ gSearch:"جست‌وجو در آموزش…",faq:"پرسش‌های متداول",nores:"نتیجه‌ای پیدا نشد.",
+ welcome:"خوش آمدی!",wText:"این برنامه اینترنت VPN گوشی‌ات را روی کامپیوتر می‌آورد. ۳ قدم: ۱) روی گوشی VPN را روشن کن و «اشتراک VPN» را شروع کن. ۲) QR یا کد نمایش‌داده‌شده را اینجا وارد کن. ۳) «اتصال» را بزن.",start:"شروع",
+ vpnHint:"برای دانلود نصب‌کننده ویندوز از داخل برنامه‌ی اندروید: منو ← فایل نصب ویندوز."},
+en:{home:"Connect",guide:"Guide",set:"Settings",idle:"Ready",connecting:"Connecting",connected:"Connected",reconnecting:"Reconnecting",failed:"Error",
+ title:"Get the phone's VPN internet",intro:"Use the VPN internet of a phone running HotShare on this computer.",
+ qr:"QR",code:"Code & IP",link:"Link",openCam:"Open camera",stopCam:"Close camera",camHint:"Hold the QR shown on the host phone in front of the camera.",
+ camDenied:"Camera access was refused. In Windows: Settings → Privacy & security → Camera, allow desktop apps; or use “Code & IP” instead of QR.",
+ noCam:"No camera found. Use “Code & IP” or “Link”.",
+ codeLbl:"8-digit code of the host phone",ipLbl:"Phone IP (optional — found automatically when empty)",connect:"Connect",pasteLbl:"Paste the hotshare:// link here",
+ last:"Reconnect to last phone",forget:"Forget last connection",
+ s_FIND:"Finding the phone",s_VERIFY:"Checking the code",s_TUNNEL:"Building the path and setting Windows",
+ okTitle:"VPN internet is active",okSub:"Programs that follow the Windows proxy now use the phone's VPN.",
+ down:"Download",up:"Upload",ping:"Latency",total:"This session",duration:"Connected for",quality:"Quality",
+ q:["Poor","Fair","Good","Excellent"],test:"Test internet & speed",testing:"Testing…",disconnect:"Disconnect",
+ proxyOn:"Windows proxy was set to 127.0.0.1 and returns to its previous state when you disconnect.",proxyOff:"Automatic proxy is off; set the proxy manually to 127.0.0.1 and this port:",
+ recon:"Lost the phone; retrying (step {n}). Until it is back, programs get errors instead of going around the VPN.",
+ denied:"The host refused some requests. On the host phone approve this device or check its data limit / block list.",
+ tOK:"Real internet is reachable",tExit:"VPN exit IP",tCountry:"Exit country",tSpeed:"Download speed",tPing:"Ping",tNo:"No internet came through the phone. Check the host's VPN (connected and has internet).",tApproval:"The host has not approved this device yet. Tap “Allow” on the host phone.",
+ tryAgain:"Try again",why:"Cause",fix:"Fix",
+ E:{NO_NETWORK:["This computer is not on any network.","Join the phone's hotspot Wi-Fi (or turn on USB tethering) and try again."],
+ HOST_NOT_FOUND:["The host phone was not found on the network (or the code is wrong — the first four digits choose the port).","Make sure both devices are on the same network and sharing is started on the phone. Re-check the code or enter the phone's IP."],
+ WRONG_CODE:["Wrong code, or the host changed it.","Read the new code from the host phone and enter it again."],
+ HOST_STOPPED:["The host phone no longer answers; sharing stopped or the app/VPN was closed.","Open HotShare on the phone, start sharing again, then press Connect here."],
+ WIFI_LOST:["This computer lost its network and did not get it back.","Check Wi-Fi/USB and connect again."],
+ ENGINE:["The local proxy port is busy or could not be opened.","Pick another local port in Settings."],
+ PROXY_FAILED:["Windows refused to change the proxy settings.","Set the proxy manually (Guide → Common problems)."]},
+ setT:"Settings",sConn:"Connection",sProxy:"Set the Windows proxy automatically",sProxyD:"If off, you must set the proxy yourself.",sAuto:"Automatic reconnect",sAutoD:"After a Wi-Fi drop or a changed phone IP it searches again with sensible pauses.",sPort:"Local proxy port",
+ sLook:"Appearance",sLang:"Language",sTheme:"Theme",themes:{system:"System",light:"Light",dark:"Dark"},
+ sSec:"Security & data",sSecD:"The connection code is stored with Windows encryption (DPAPI), readable only by this Windows user. The local proxy listens on 127.0.0.1 only.",
+ sSupport:"Support",report:"Save diagnostic report",reportD:"Technical report without codes or passwords, for support.",tut:"Show first-run guide",
+ about:"About",aboutT:"Version {v} — only a receiver for HotShare. Closing the window = disconnect and restore network settings.",quit:"Disconnect & exit",
+ gSearch:"Search the guide…",faq:"FAQ",nores:"Nothing found.",
+ welcome:"Welcome!",wText:"This app brings your phone's VPN internet to this computer. 3 steps: 1) On the phone turn VPN on and start “Share VPN”. 2) Enter the QR or code shown there. 3) Press Connect.",start:"Start",
+ vpnHint:"To get the Windows installer from the Android app: Menu → Windows installer."}};
+
+/* ─────── guide content (matches what the app really does) ─────── */
+const G={fa:[
+["معرفی",["این برنامه فقط «دریافت‌کننده» است: به گوشی‌ای که HotShare دارد و VPN آن روشن است وصل می‌شود و ترافیک برنامه‌های کامپیوتر را از طریق همان VPN می‌فرستد. میزبان (اشتراک‌گذار) همیشه گوشی اندروید است."]],
+["میزبان و دریافت‌کننده",["میزبان: گوشی‌ای که VPN دارد و اینترنتش را می‌دهد. دریافت‌کننده: این کامپیوتر (یا گوشی دیگر) که از اینترنت VPN میزبان استفاده می‌کند.","یک گوشی هم‌زمان نمی‌تواند هم میزبان باشد هم دریافت‌کننده."]],
+["روش کار روی گوشی میزبان",["۱) VPN مورد نظر را در گوشی روشن کن.","۲) HotShare ← «اشتراک VPN» ← «شروع». اگر چیزی لازم باشد (مثلاً روشن‌بودن هات‌اسپات یا مجوز اعلان) برنامه همان‌جا راهنمایی می‌کند.","۳) QR و کد ۸ رقمی نمایش داده می‌شود."]],
+["اتصال با QR",["۱) همین‌جا در تب «QR» دکمه‌ی «باز کردن دوربین» را بزن و اجازه‌ی دوربین را بده.","۲) QR گوشی میزبان را جلوی وب‌کم بگیر. به‌محض خواندن، اتصال خودکار شروع می‌شود.","اگر وب‌کم نداری یا اجازه ندادی از «کد و IP» استفاده کن."]],
+["اتصال با کد و IP",["۱) کامپیوتر را به همان شبکه وصل کن: وای‌فای هات‌اسپات گوشی میزبان، یا هر شبکه‌ی مشترک، یا USB tethering.","۲) تب «کد و IP» را باز کن، کد ۸ رقمی را بنویس (ارقام فارسی هم قبول است).","۳) IP اختیاری است. اگر خالی بماند، برنامه گوشی را با چند روش پیدا می‌کند: آدرس gateway، پخش (broadcast) و در نهایت پویش شبکه.","۴) «اتصال» را بزن."]],
+["اتصال با USB",["۱) گوشی را با کابل به کامپیوتر وصل کن.","۲) در گوشی: Settings ← Network ← Hotspot & tethering ← USB tethering را روشن کن.","۳) سپس مثل حالت قبل کد را بنویس؛ IP خالی بماند.","توجه: این روش روی گوشی واقعی باید توسط خودت آزمایش شود؛ بسته به برند ممکن است نام گزینه فرق کند."]],
+["بعد از اتصال",["صفحه‌ی اصلی سرعت دانلود/آپلود، مصرف، تأخیر و کیفیت را نشان می‌دهد.","«آزمایش اینترنت و سرعت» نشان می‌دهد اینترنت واقعی از مسیر گوشی می‌رسد یا نه، IP و کشور خروجی VPN و سرعت دانلود را هم می‌گوید.","فرق وای‌فای و اینترنت واقعی: ممکن است به گوشی وصل باشی ولی VPN میزبان اینترنت نداشته باشد؛ همین آزمایش آن را نشان می‌دهد."]],
+["قطع و وصل",["«قطع اتصال» پروکسی را متوقف و تنظیمات ویندوز را همان‌طور که بود برمی‌گرداند.","بستن پنجره هم همین کار را می‌کند. اگر برق برود یا برنامه ناگهانی بسته شود، دفعه‌ی بعد که برنامه باز شود تنظیمات به‌طور خودکار بازگردانده می‌شود.","اگر گوشی قطع شود، برنامه با فاصله‌های ۲، ۳، ۵، ۸… ثانیه دوباره تلاش می‌کند و بی‌نهایت حلقه نمی‌زند."]],
+["مجوزها",["دوربین: فقط وقتی «باز کردن دوربین» را می‌زنی، برای خواندن QR. تصویر ذخیره یا ارسال نمی‌شود.","شبکه: برنامه فقط به گوشی میزبان و از طریق آن به اینترنت وصل می‌شود؛ پروکسی محلی فقط روی 127.0.0.1 است و فایروال ویندوز پرسشی نمی‌کند.","برنامه نیاز به دسترسی مدیر (Administrator) ندارد."]],
+["مشکلات رایج",["گوشی پیدا نمی‌شود: هر دو در یک شبکه باشند؛ اشتراک روی گوشی «شروع» شده باشد؛ کد را دوباره بررسی کن؛ IP گوشی را دستی بنویس. بعضی هات‌اسپات‌ها ارتباط بین دستگاه‌ها را ایزوله می‌کنند (AP isolation)؛ تنظیم هات‌اسپات گوشی را بررسی کن.","وصل است ولی سایت‌ها باز نمی‌شوند: روی گوشی میزبان VPN باید وصل باشد و اینترنت داشته باشد؛ «آزمایش اینترنت» را بزن.","DNS: مرورگرها و برنامه‌هایی که از پروکسی HTTP ویندوز استفاده می‌کنند نام سایت را به گوشی می‌دهند و DNS از داخل VPN انجام می‌شود. برنامه‌هایی که خودشان نام را روی کامپیوتر resolve کنند و بعد IP بفرستند (و نه نام)، ممکن است DNS را بیرون از VPN انجام دهند.","پروکسی/SOCKS5: برنامه‌هایی که پروکسی ویندوز را نادیده می‌گیرند (بعضی بازی‌ها، تورنت، برخی برنامه‌های دسکتاپ) از VPN استفاده نمی‌کنند. در آن‌ها پروکسی SOCKS5 را دستی روی 127.0.0.1 و پورت تنظیمات بگذار. این نسخه درایور شبکه‌ی سراسری (TUN) ندارد تا سبک بماند.","UDP: UDP فقط برای برنامه‌هایی که خودشان SOCKS5 UDP را پشتیبانی می‌کنند کار می‌کند؛ پروکسی ویندوز (مرورگر) فقط TCP است.","«میزبان رد کرد»: روی گوشی میزبان این دستگاه را تأیید کن؛ یا ممکن است سقف حجم/مسدودی برایش گذاشته باشند."]],
+["بازیابی اتصال",["با تغییر وای‌فای/IP برنامه دوباره می‌گردد. اگر کد عوض شده باشد پیام «کد اشتباه» می‌بیند و باید کد جدید را وارد کنی.","«اتصال به آخرین گوشی» کد ذخیره‌شده (رمزنگاری‌شده با ویندوز) را دوباره استفاده می‌کند."]],
+["نصب، حذف و به‌روزرسانی",["نصب: فایل HotShare-Setup.exe را اجرا کن (بدون نیاز به Administrator). برنامه در پوشه‌ی کاربر نصب و در Start Menu اضافه می‌شود.","حذف: Settings ← Apps ← HotShare ← Uninstall. تنظیمات پروکسی بازگردانده و فایل‌ها، میانبر و رکورد حذف پاک می‌شوند.","به‌روزرسانی: نصب‌کننده‌ی جدید را از برنامه‌ی اندروید بگیر و روی نسخه‌ی قبلی اجرا کن؛ تنظیمات حفظ می‌شود."]]],
+en:[
+["Introduction",["This app is only a receiver: it connects to a phone that runs HotShare with VPN on, and sends this computer's traffic through that VPN. The host (the one sharing) is always an Android phone."]],
+["Host and receiver",["Host: the phone that has the VPN and shares its internet. Receiver: this computer (or another phone) that uses the host's VPN internet.","A phone cannot be host and receiver at the same time."]],
+["On the host phone",["1) Turn the VPN on in the phone.","2) HotShare → “Share VPN” → “Start”. If something is needed (hotspot on, notification permission) the app guides you there.","3) A QR and an 8-digit code appear."]],
+["Connect with QR",["1) Here, open the “QR” tab, press “Open camera” and allow the camera.","2) Hold the host's QR in front of the webcam. Connecting starts as soon as it is read.","No webcam or no permission? Use “Code & IP”."]],
+["Connect with code & IP",["1) Put the computer on the same network: the host's hotspot Wi-Fi, any shared network, or USB tethering.","2) Open “Code & IP”, type the 8-digit code (Persian digits work too).","3) The IP is optional. When empty the app finds the phone in several ways: gateway address, broadcast, and finally a network scan.","4) Press “Connect”."]],
+["Connect with USB",["1) Connect the phone to the computer with a cable.","2) On the phone: Settings → Network → Hotspot & tethering → turn on USB tethering.","3) Then type the code as above; leave the IP empty.","Note: please verify this on your own real phone; option names differ per brand."]],
+["After connecting",["The main page shows download/upload speed, usage, latency and quality.","“Test internet & speed” checks that real internet arrives through the phone and shows the VPN exit IP/country and download speed.","Wi-Fi vs real internet: you can be linked to the phone while the host's VPN has no internet — this test shows it."]],
+["Disconnect & recovery",["“Disconnect” stops the proxy and restores Windows exactly as it was.","Closing the window does the same. After a power cut or crash, the next start restores the settings automatically.","If the phone drops, the app retries after 2, 3, 5, 8… seconds and never loops forever."]],
+["Permissions",["Camera: only when you press “Open camera”, to read the QR. Nothing is saved or sent.","Network: the app only talks to the host phone and, through it, the internet; the local proxy listens on 127.0.0.1 only, so Windows Firewall does not ask.","No Administrator rights are needed."]],
+["Common problems",["Phone not found: same network on both; sharing started on the phone; re-check the code; type the phone's IP. Some hotspots isolate clients (AP isolation) — check the phone's hotspot settings.","Connected but sites do not open: the host's VPN must be connected and have internet; press “Test internet”.","DNS: browsers and programs that use the Windows HTTP proxy hand the site name to the phone, so DNS happens inside the VPN. Programs that resolve names on the PC and then send only an IP may do DNS outside the VPN.","Proxy/SOCKS5: programs that ignore the Windows proxy (some games, torrents, some desktop apps) do not use the VPN. Set SOCKS5 manually to 127.0.0.1 and the port in Settings. This version has no system-wide (TUN) driver, to stay light.","UDP: only works for programs that speak SOCKS5 UDP themselves; the Windows (browser) proxy is TCP only.","“Host refused”: approve this device on the host phone; it may also have a data limit or block."]],
+["Recovering a connection",["When Wi-Fi or the IP changes the app searches again. If the code changed you get “wrong code” and must enter the new one.","“Reconnect to last phone” reuses the stored code (encrypted by Windows)."]],
+["Install, uninstall, update",["Install: run HotShare-Setup.exe (no Administrator needed). It installs into your user folder and adds a Start Menu entry.","Uninstall: Settings → Apps → HotShare → Uninstall. Proxy settings are restored; files, shortcut and registry entry are removed.","Update: get the new installer from the Android app and run it over the old version; settings are kept."]]]};
+const FAQ={fa:[["چرا فقط بعضی برنامه‌ها از VPN استفاده می‌کنند؟","چون اتصال از طریق پروکسی ویندوز انجام می‌شود. برنامه‌هایی که پروکسی ویندوز را نادیده می‌گیرند باید SOCKS5 را دستی روی 127.0.0.1 تنظیم کنند."],["آیا لازم است Administrator باشم؟","نه. نصب و اجرا در حساب کاربر عادی انجام می‌شود."],["اگر برنامه ناگهان بسته شود اینترنت من قطع می‌ماند؟","نه. دفعه‌ی بعد که برنامه باز شود، تنظیمات پروکسی قبلی بازگردانده می‌شود. می‌توانی دستی هم Settings ← Network ← Proxy را خاموش کنی."],["آیا ترافیک رمزنگاری می‌شود؟","ارتباط کامپیوتر با گوشی درون شبکه‌ی محلی (مثلاً هات‌اسپات WPA) انجام می‌شود و خودش لایه‌ی رمزنگاری جداگانه ندارد. در شبکه‌های باز (بدون رمز) استفاده نکن."],["کد را چطور امن نگه می‌دارید؟","روی ویندوز با DPAPI رمزنگاری می‌شود و در گزارش‌ها هرگز نوشته نمی‌شود."]],
+en:[["Why do only some programs use the VPN?","The link goes through the Windows proxy. Programs that ignore it need SOCKS5 set manually to 127.0.0.1."],["Do I need Administrator?","No. Install and run as a normal user."],["If the app closes suddenly, does my internet stay cut?","No. On the next start the previous proxy settings are restored. You can also switch the proxy off in Settings → Network → Proxy."],["Is the traffic encrypted?","The link between computer and phone runs inside the local network (e.g. a WPA hotspot) and has no separate encryption layer. Don't use open (password-less) networks."],["How is the code protected?","Encrypted with Windows DPAPI and never written to reports."]]};
+
+let S=null,cfg={lang:"fa",theme:"system"},hist=[],last={t:0,up:0,down:0},rate={up:0,down:0},tab="home",mode="qr",stream=null,camTimer=null,testRes=null,testing=false;
+const $=s=>document.querySelector(s),T=()=>D[cfg.lang]||D.fa;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=(p,b)=>fetch(p,{method:"POST",headers:{"X-HS-Token":TOKEN,"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+const fmtB=b=>b>=2**30?(b/2**30).toFixed(2)+" GB":b>=2**20?(b/2**20).toFixed(1)+" MB":b>=1024?(b/1024).toFixed(0)+" KB":b+" B";
+const fmtS=b=>b>=2**20?(b/2**20).toFixed(1)+" MB/s":b>=1024?(b/1024).toFixed(0)+" KB/s":Math.round(b)+" B/s";
+const dur=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return [h,m,x].map(n=>String(n).padStart(2,"0")).join(":")};
+
+function theme(){const d=cfg.theme==="dark"||(cfg.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.t=d?"dark":"light";document.documentElement.lang=cfg.lang;document.documentElement.dir=cfg.lang==="fa"?"rtl":"ltr"}
+function nav(){const t=T(),ic={home:'<path d="M12 3l9 8h-3v9H6v-9H3z" fill="currentColor"/>',guide:'<path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z" fill="none" stroke="currentColor" stroke-width="2"/>',set:'<circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2"/>'};
+ $("#nav").innerHTML=["home","guide","set"].map(k=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><svg width="22" height="22" viewBox="0 0 24 24">${ic[k]}</svg>${t[k]}</button>`).join("")}
+function go(k){tab=k;["home","guide","set"].forEach(x=>$("#v-"+x).classList.toggle("hidden",x!==k));if(k!=="home")stopCam();nav();render()}
+
+function pill(){const t=T(),s=S?S.s:"idle",c={connected:"ok",connecting:"warn",reconnecting:"warn",failed:"bad"}[s]||"";const p=$("#pill");p.className="pill "+c;p.textContent=t[s]||t.idle}
+function bars(ms){const n=ms<0?0:ms<40?4:ms<100?3:ms<250?2:1;return `<span class="bars">${[6,9,12,16].map((h,i)=>`<i style="height:${h}px" class="${i<n?"on":""}"></i>`).join("")}</span>`}
+
+function render(){pill();if(tab==="home")renderHome();else if(tab==="guide")renderGuide();else renderSet()}
+let homeKey="";
+function renderHome(){
+ const t=T(),s=S?S.s:"idle",el=$("#v-home");
+ if(s==="idle"){
+  if(homeKey!=="idle"+mode+cfg.lang){homeKey="idle"+mode+cfg.lang;el.innerHTML=idleHTML()}
+  return}
+ homeKey=s;stopCam();
+ if(s==="connecting"){const order=["FIND","VERIFY","TUNNEL"],cur=order.indexOf(S.stage==="FIND"?"FIND":S.stage);
+  el.innerHTML=`<div class="card"><h2>${t.connecting}…</h2><ul class="stages">${order.map((k,i)=>`<li class="${i<cur?"done":i===cur?"on":""}"><span class="dot"></span>${t["s_"+k]}</li>`).join("")}</ul><button class="btn ghost" onclick="api('/api/disconnect')">${t.disconnect}</button></div>`;return}
+ if(s==="failed"){const e=(t.E[S.error]||[S.error,""]);
+  el.innerHTML=`<div class="card big bad"><div class="ring"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/></svg></div><h2>${t.failed}</h2></div><div class="card"><p><b>${t.why}:</b> ${esc(e[0])}</p><p style="margin-top:8px"><b>${t.fix}:</b> ${esc(e[1])}</p>${S.detail&&S.error==="HOST_NOT_FOUND"?`<p class="sub" style="margin-top:8px;direction:ltr">${esc(S.detail)}</p>`:""}</div><button class="btn" onclick="api('/api/disconnect').then(()=>{homeKey='';})">${t.tryAgain}</button>`;return}
+ const live=s==="connected",secs=live?Math.max(0,Math.floor(Date.now()/1000)-S.since):0;
+ let h=`<div class="card big ${live?"":"warn"}"><div class="ring"><svg width="44" height="44" viewBox="0 0 24 24"><path d="${live?"M5 12l5 5L19 7":"M12 6v6l4 2"}" fill="none" stroke="var(${live?"--ok":"--warn"})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>${live?t.okTitle:t.reconnecting}</h2><p class="sub">${esc(S.host||"")} ${S.hostIp?`· <span dir="ltr">${esc(S.hostIp)}</span>`:""}</p></div>`;
+ if(!live)h+=`<div class="err">${t.recon.replace("{n}",S.attempt||1)}</div>`;
+ h+=`<div class="card"><div class="stats"><div class="stat"><span class="sub">${t.down}</span><b id="rd">${fmtS(rate.down)}</b></div><div class="stat"><span class="sub">${t.up}</span><b id="ru">${fmtS(rate.up)}</b></div><div class="stat"><span class="sub">${t.ping}</span><b>${S.latencyMs} ms ${bars(S.latencyMs)}</b></div><div class="stat"><span class="sub">${t.duration}</span><b id="du">${dur(secs)}</b></div></div><canvas class="ch" id="ch" width="480" height="70"></canvas><p class="sub" style="margin-top:6px">${t.total}: <span dir="ltr" id="tot">${fmtB(S.up+S.down)}</span></p></div>`;
+ if(S.denied>0)h+=`<div class="err">${t.denied}</div>`;
+ h+=`<div class="card"><p class="sub">${S.proxySet?t.proxyOn:t.proxyOff+` <b dir="ltr">127.0.0.1:${S.port}</b>`}</p></div>`;
+ h+=`<div id="testbox">${testHTML()}</div><div class="row"><button class="btn ghost" id="tbtn" onclick="runTest()" ${testing?"disabled":""}>${testing?t.testing:t.test}</button><button class="btn bad" onclick="api('/api/disconnect')">${t.disconnect}</button></div>`;
+ if(homeKey!=="live"+s+S.attempt+(S.denied>0)+cfg.lang+testing+(testRes?1:0)+S.proxySet){}
+ el.innerHTML=h;draw()}
+function testHTML(){const t=T();if(!testRes)return"";const r=testRes;if(!r.ok)return`<div class="err">${r.approval?t.tApproval:t.tNo}</div>`;
+ return`<div class="card"><h2 style="color:var(--ok)">✓ ${t.tOK}</h2><p class="sub" dir="auto">${t.tExit}: <b dir="ltr">${esc(r.exitIp||"?")}</b> · ${t.tCountry}: <b>${esc(r.country||"?")}</b><br>${t.tPing}: <b>${r.pingMs} ms</b> · ${t.tSpeed}: <b>${r.mbps?r.mbps.toFixed(1)+" Mbps":"—"}</b></p></div>`}
+async function runTest(){testing=true;testRes=null;render();try{const r=await api("/api/test");testRes=await r.json()}catch(e){testRes={ok:false}}testing=false;render()}
+
+function idleHTML(){const t=T();
+ let h=`<div class="card"><h2>${t.title}</h2><p class="sub" style="margin-bottom:12px">${t.intro}</p><div class="seg">${["qr","code","link"].map(k=>`<button class="${mode===k?"on":""}" onclick="mode='${k}';homeKey='';render()">${t[k]}</button>`).join("")}</div>`;
+ if(mode==="qr")h+=`<p class="sub" style="margin-bottom:10px">${t.camHint}</p><video id="cam" class="hidden" playsinline muted></video><canvas id="cv" class="hidden"></canvas><div id="camerr"></div><button class="btn" id="cambtn" onclick="toggleCam()">${t.openCam}</button>`;
+ if(mode==="code")h+=`<label class="l">${t.codeLbl}</label><input type="text" id="code" inputmode="numeric" maxlength="8" placeholder="12345678" autocomplete="off"><label class="l">${t.ipLbl}</label><input type="text" id="ip" placeholder="192.168.43.1" autocomplete="off"><button class="btn" onclick="goCode()">${t.connect}</button>`;
+ if(mode==="link")h+=`<label class="l">${t.pasteLbl}</label><input type="text" id="uri" placeholder="hotshare://connect?…" style="font-size:13px;letter-spacing:0" autocomplete="off"><button class="btn" onclick="goLink()">${t.connect}</button>`;
+ h+=`<div id="cerr"></div></div>`;
+ if(S&&S.hasLast!==false&&LAST)h+=`<div class="row"><button class="btn ghost" onclick="api('/api/connect',{last:true})">${t.last}${LAST_NAME?" · "+esc(LAST_NAME):""}</button><button class="btn ghost" style="flex:0 0 auto;width:auto" onclick="api('/api/forget').then(()=>{LAST=false;homeKey='';render()})" title="${t.forget}">✕</button></div>`;
+ return h}
+let LAST=false,LAST_NAME="";
+function bad(m){const e=$("#cerr");if(e)e.innerHTML=`<div class="err">${esc(m)}</div>`}
+async function post(b){const r=await api("/api/connect",b);if(!r.ok){bad(cfg.lang==="fa"?"ورودی نامعتبر است. کد باید ۸ رقم و IP درست باشد.":"Invalid input. The code must be 8 digits and the IP valid.")}}
+function goCode(){post({code:$("#code").value,ip:$("#ip").value})}
+function goLink(){post({uri:$("#uri").value})}
+async function toggleCam(){stream?stopCam():startCam()}
+async function startCam(){const t=T(),err=$("#camerr");err.innerHTML="";
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){err.innerHTML=`<div class="err">${e&&e.name==="NotFoundError"?t.noCam:t.camDenied}</div>`;return}
+ const v=$("#cam");v.srcObject=stream;v.classList.remove("hidden");await v.play();$("#cambtn").textContent=t.stopCam;
+ const cv=$("#cv"),cx=cv.getContext("2d",{willReadFrequently:true});
+ camTimer=setInterval(()=>{if(!v.videoWidth)return;const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+  const c=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"dontInvert"});
+  if(c&&/^hotshare:\/\//i.test(c.data)){const d=c.data;stopCam();post({uri:d})}},140)}
+function stopCam(){if(camTimer){clearInterval(camTimer);camTimer=null}if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}const v=$("#cam");if(v){v.classList.add("hidden");v.srcObject=null}const b=$("#cambtn");if(b)b.textContent=T().openCam}
+
+function draw(){const c=$("#ch");if(!c)return;const x=c.getContext("2d"),w=c.width,h=c.height;x.clearRect(0,0,w,h);if(hist.length<2)return;
+ const max=Math.max(4096,...hist.map(p=>p[0])),pt=(i,v)=>[w*i/59,h-4-(h-8)*v/max];
+ [[0,"#0EA5E9"],[1,"#14B8A6"]].forEach(([k,col])=>{x.beginPath();hist.forEach((p,i)=>{const [a,b]=pt(i+60-hist.length,p[k]);i?x.lineTo(a,b):x.moveTo(a,b)});x.strokeStyle=col;x.lineWidth=2.5;x.lineJoin="round";x.stroke()})}
+
+function renderGuide(){const t=T(),el=$("#v-guide");
+ const q=(window._q||"").trim().toLowerCase();
+ const hl=s=>q?esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>`<mark>${m}</mark>`):esc(s);
+ const secs=G[cfg.lang].filter(([a,b])=>!q||(a+b.join(" ")).toLowerCase().includes(q));
+ const faq=FAQ[cfg.lang].filter(([a,b])=>!q||(a+b).toLowerCase().includes(q));
+ el.innerHTML=`<div class="card"><input type="text" id="gq" placeholder="${t.gSearch}" value="${esc(window._q||"")}" style="direction:auto;text-align:start;letter-spacing:0;font-size:14px;margin:0"></div><div class="card">${secs.map(([a,b],i)=>`<details ${q||i===0?"open":""}><summary>${hl(a)}</summary>${b.length>1&&/^[۱1]\)/.test(b[0])?`<ol>${b.map(x=>`<li>${hl(x.replace(/^[۰-۹0-9]\)\s*/,""))}</li>`).join("")}</ol>`:b.map(x=>`<p>${hl(x)}</p>`).join("")}</details>`).join("")||`<p class="sub">${t.nores}</p>`}</div>${faq.length?`<div class="card"><h2>${t.faq}</h2>${faq.map(([a,b])=>`<details><summary>${hl(a)}</summary><p>${hl(b)}</p></details>`).join("")}</div>`:""}<p class="sub" style="text-align:center">${t.vpnHint}</p>`;
+ const i=$("#gq");i.oninput=e=>{window._q=e.target.value;const p=e.target.selectionStart;renderGuide();const n=$("#gq");n.focus();n.setSelectionRange(p,p)}}
+
+function renderSet(){const t=T(),el=$("#v-set"),c=cfg;
+ el.innerHTML=`<div class="card"><h2>${t.sConn}</h2>
+ <div class="sw"><div><b>${t.sProxy}</b><div class="sub">${t.sProxyD}</div></div><input type="checkbox" ${c.setProxy?"checked":""} onchange="setS({setProxy:this.checked})"></div>
+ <div class="sw"><div><b>${t.sAuto}</b><div class="sub">${t.sAutoD}</div></div><input type="checkbox" ${c.autoReconnect?"checked":""} onchange="setS({autoReconnect:this.checked})"></div>
+ <div class="sw"><b>${t.sPort}</b><input type="text" id="lp" value="${c.localPort}" style="width:110px;margin:0;appearance:auto;border-radius:10px;height:auto;background:var(--bg);font-size:14px" onchange="setS({localPort:+this.value})"></div></div>
+ <div class="card"><h2>${t.sLook}</h2><div class="sw"><b>${t.sLang}</b><select onchange="setS({lang:this.value})"><option value="fa" ${c.lang==="fa"?"selected":""}>فارسی</option><option value="en" ${c.lang==="en"?"selected":""}>English</option></select></div>
+ <div class="sw"><b>${t.sTheme}</b><select onchange="setS({theme:this.value})">${Object.entries(t.themes).map(([k,v])=>`<option value="${k}" ${c.theme===k?"selected":""}>${v}</option>`).join("")}</select></div></div>
+ <div class="card"><h2>${t.sSec}</h2><p class="sub">${t.sSecD}</p></div>
+ <div class="card"><h2>${t.sSupport}</h2><div class="sw"><div><b>${t.report}</b><div class="sub">${t.reportD}</div></div><a class="pill ok" style="text-decoration:none" href="#" onclick="saveReport();return false">⬇</a></div>
+ <div class="sw"><b>${t.tut}</b><a class="pill" style="text-decoration:none" href="#" onclick="welcome();return false">▶</a></div></div>
+ <div class="card"><h2>${t.about}</h2><p class="sub">${t.aboutT.replace("{v}",VER)}</p><button class="btn ghost" style="margin-top:10px" onclick="api('/api/quit')">${t.quit}</button></div>`}
+let VER="";
+async function setS(o){await api("/api/settings",o);Object.assign(cfg,o);if(o.lang||o.theme){theme();nav();homeKey=""}render()}
+async function saveReport(){const r=await fetch("/api/report",{headers:{"X-HS-Token":TOKEN}});const b=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="HotShare-report.txt";a.click()}
+function welcome(){const t=T();const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:#000a;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px";o.innerHTML=`<div class="card" style="max-width:420px;margin:0"><h2 style="font-size:18px">${t.welcome}</h2><p style="margin:10px 0 14px">${t.wText}</p><button class="btn">${t.start}</button></div>`;o.querySelector("button").onclick=()=>{o.remove();api("/api/settings",{tutorialSeen:true});go("guide")};document.body.appendChild(o)}
+
+let firstData=true;
+const es=new EventSource("/api/events?t="+TOKEN);
+es.onmessage=e=>{const d=JSON.parse(e.data);S=d.state;VER=d.version;const oc=JSON.stringify([cfg.lang,cfg.theme]);Object.assign(cfg,d.settings);LAST=d.hasLast;LAST_NAME=d.lastName;
+ if(S.s==="connected"||S.s==="reconnecting"){const now=Date.now();if(last.t){const dt=(now-last.t)/1000;if(dt>0.3){rate.down=Math.max(0,(S.down-last.down)/dt);rate.up=Math.max(0,(S.up-last.up)/dt);hist.push([rate.down,rate.up]);if(hist.length>60)hist.shift();last={t:now,up:S.up,down:S.down}}}else last={t:now,up:S.up,down:S.down}}else{last={t:0,up:0,down:0};hist=[];rate={up:0,down:0}}
+ if(firstData){firstData=false;theme();nav();render();setTimeout(()=>{$("#splash").classList.add("hide");$("#app").classList.add("show");if(!cfg.tutorialSeen)welcome()},1500);return}
+ if(oc!==JSON.stringify([cfg.lang,cfg.theme])){theme();nav();homeKey=""}
+ if(tab==="home"){ if(S.s==="idle"&&homeKey.startsWith("idle")){pill();const b=$("#v-home");if(!!LAST!==!!b.querySelector("[onclick*=last]"))homeKey="";renderHome()}
+  else if(S.s==="connected"){pill();upd()} else render()} else pill()};
+function upd(){const need=!$("#ch")||$("#v-home").dataset.s!=="connected";if(need){$("#v-home").dataset.s="connected";renderHome();return}$("#rd").textContent=fmtS(rate.down);$("#ru").textContent=fmtS(rate.up);$("#du").textContent=dur(Math.max(0,Math.floor(Date.now()/1000)-S.since));$("#tot").textContent=fmtB(S.up+S.down);draw()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam()});
+</script>
+</body>
+</html>
