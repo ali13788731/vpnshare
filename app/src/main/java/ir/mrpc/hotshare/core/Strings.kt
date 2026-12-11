@@ -1,0 +1,382 @@
+package ir.mrpc.hotshare.core
+
+/** All user-facing text. Persian when the system language is Persian, English otherwise. */
+class Strings(val fa: Boolean) {
+    companion object {
+        fun system() = Strings(Prefs.lang == "fa")
+    }
+
+    private fun t(f: String, e: String) = if (fa) f else e
+
+    val appName get() = t("هات‌شیر", "HotShare")
+    val tagline get() = t("اشتراک امن وی‌پی‌ان بین موبایل و کامپیوتر", "Share VPN safely between phones and computers")
+    val designedBy get() = t("طراحی: مستر پی‌سی", "Designed by Mr.PC")
+
+    // Navigation
+    val navHome get() = t("خانه", "Home")
+    val navMenu get() = t("منو", "Menu")
+    val navHelp get() = t("راهنما", "Guide")
+    val back get() = t("بازگشت", "Back")
+    val cancel get() = t("انصراف", "Cancel")
+    val ok get() = t("تأیید", "OK")
+    val close get() = t("بستن", "Close")
+
+    // Home
+    val hello get() = t("خوش آمدید", "Welcome")
+    val shareTitle get() = t("دادن وی‌پی‌ان", "Share VPN")
+    val receiveTitle get() = t("گرفتن وی‌پی‌ان", "Get VPN")
+    val on get() = t("روشن", "On")
+    val off get() = t("خاموش", "Off")
+    val active get() = t("فعال", "Active")
+
+    // Host
+    val hostTitle get() = t("دادن وی‌پی‌ان", "Share VPN")
+    val stepVpn get() = t("وی‌پی‌ان", "VPN")
+    val stepVisible get() = t("قابل مشاهده برای اطراف", "Visible to nearby")
+    val hotspotAuto get() = t("هات‌اسپات خودکار آماده است", "Auto hotspot is ready")
+    val hotspotSystem get() = t("هات‌اسپات گوشی روشن است", "Phone hotspot is on")
+    val hotspotWaiting get() = t("در حال آماده‌سازی…", "Preparing…")
+    val hotspotOff get() = t("هات‌اسپات خاموش است", "Hotspot is off")
+    val openHotspot get() = t("روشن کردن", "Turn on")
+    val hotspotNote get() = t(
+        "اندروید اجازه نمی‌دهد برنامه‌ها هات‌اسپات گوشی را مستقیم روشن کنند. صفحه‌ی تنظیمات باز می‌شود؛ پس از روشن شدن، برنامه خودکار متوجه می‌شود.",
+        "Android doesn't let apps switch the phone hotspot on directly. Settings will open; the app notices automatically once it's on.")
+    val vpnOn get() = t("وی‌پی‌ان شما فعال است", "Your VPN is active")
+    val vpnOff get() = t("وی‌پی‌ان پیدا نشد", "No VPN found")
+    val vpnNote get() = t("اول برنامه وی‌پی‌ان خودت را باز و روشن کن، بعد به اینجا برگرد. اگر وی‌پی‌ان روشن نباشد، اینترنت دیگران بدون وی‌پی‌ان خارج می‌شود.", "Open your VPN app and turn it on first, then come back. Without a VPN, others' traffic leaves unprotected.")
+    val visibleOn get() = t("دستگاه‌های اطراف شما را می‌بینند", "Nearby devices can see you")
+    val bleUnsupported get() = t("این گوشی از «دیده شدن با بلوتوث» پشتیبانی نمی‌کند؛ فقط با کیوآر یا کد می‌شود وصل شد.", "This phone can't be discovered over Bluetooth; others can only join with the QR or the code.")
+    val bleUnsupportedShort get() = t("فقط با کیوآر یا کد", "QR or code only")
+    val bleNoPerm get() = t("مجوز بلوتوث داده نشده است", "Bluetooth permission not granted")
+    val bleOffState get() = t("بلوتوث خاموش است", "Bluetooth is off")
+    val bleStarting get() = t("در حال فعال‌سازی…", "Starting…")
+    val noWifiHw get() = t("این گوشی وای‌فای/هات‌اسپات ندارد", "This phone has no Wi-Fi / hotspot")
+    val ownVpnBusy get() = t("در حال دریافت وی‌پی‌ان هستی؛ هم‌زمان نمی‌شود وی‌پی‌ان داد. اول اتصال را قطع کن.", "You're receiving a VPN right now; you can't share at the same time. Disconnect first.")
+    val hostPortBusy get() = t("پورت اتصال را برنامه‌ی دیگری گرفته است. «کد جدید» بساز و دوباره شروع کن.", "The connection port is used by another app. Create a new code and start again.")
+    val tabDevices get() = t("دستگاه‌ها", "Devices")
+    val qrAfterStart get() = t("با شروع اشتراک، کیوآر هم ساخته می‌شود. کد را همین حالا هم می‌شود به دوستت داد.", "The QR appears once sharing starts. You can already give the code to your friend.")
+    val waitingDevices get() = t("هنوز دستگاهی وصل نشده است؛ منتظر اتصال…", "No device connected yet; waiting…")
+    fun deviceJoined(name: String) = t("«$name» وصل شد", "“$name” connected")
+    fun connectedFor(min: Int) = if (min < 1) t("همین الان", "just now") else t("${n(min)} دقیقه پیش", "$min min ago")
+    fun notifConnected(c: Int) = t("${n(c)} دستگاه متصل است — برای توقف دکمه‌ی زیر را بزن", if (c == 1) "1 device connected — tap stop to end" else "$c devices connected — tap stop to end")
+    val connectedKeepsRunning get() = t("وی‌پی‌ان وصل است و ادامه دارد، مگر اینکه «قطع اتصال» را بزنی.", "The VPN stays connected unless you tap Disconnect.")
+    fun sharingNow(c: Int) = if (c > 0) t("در حال اشتراک — ${n(c)} دستگاه متصل", "Sharing — $c connected") else t("در حال اشتراک — منتظر دستگاه", "Sharing — waiting for a device")
+    val stopShort get() = t("توقف", "Stop")
+    val trustedCleared get() = t("دستگاه‌های مورد اعتماد پاک شدند", "Trusted devices cleared")
+    val codeRegenerated get() = t("کد جدید ساخته شد", "New code created")
+    val codeRegeneratedRestart get() = t("کد جدید ساخته شد و اشتراک دوباره شروع شد؛ دستگاه‌های قبلی باید دوباره وصل شوند", "New code created and sharing restarted; earlier devices must reconnect")
+    val sharingBlocksReceive get() = t("الان در حال اشتراک‌گذاری هستی. برای دریافت وی‌پی‌ان اول اشتراک را متوقف کن.", "You're sharing right now. Stop sharing before you receive a VPN.")
+    val stopSharingBtn get() = t("توقف اشتراک", "Stop sharing")
+    val distVeryNear get() = t("خیلی نزدیک", "Very close")
+    val distNear get() = t("نزدیک", "Close")
+    val distFar get() = t("دورتر", "Farther")
+    val startShare get() = t("شروع اشتراک", "Start sharing")
+    val stopShare get() = t("توقف اشتراک", "Stop sharing")
+    val sharing get() = t("در حال اشتراک‌گذاری", "Sharing now")
+    val scanHint get() = t("این کیوآر را روی گوشی دوم اسکن کنید", "Scan this QR on the other phone")
+    val codeLabel get() = t("کد اتصال", "Connection code")
+    val copy get() = t("کپی", "Copy")
+    val copied get() = t("کپی شد", "Copied")
+    val newCode get() = t("کد جدید", "New code")
+    val devices get() = t("دستگاه", "Devices")
+    val upload get() = t("ارسال", "Sent")
+    val download get() = t("دریافت", "Received")
+    val wifiNetwork get() = t("شبکه‌ی وای‌فای", "Wi-Fi network")
+    val wifiPassword get() = t("رمز وای‌فای", "Wi-Fi password")
+    val approveTitle get() = t("درخواست اتصال", "Connection request")
+    val approveBody get() = t("می‌خواهد از وی‌پی‌ان شما استفاده کند.", "wants to use your VPN.")
+    val allow get() = t("اجازه", "Allow")
+    val deny get() = t("رد کردن", "Deny")
+    val allowOnce get() = t("اجازه همین بار", "Allow this time")
+    val allowAlways get() = t("اجازه برای همیشه", "Always allow")
+    val forgetTrusted get() = t("فراموش کردن دستگاه‌های مورد اعتماد", "Forget trusted devices")
+    fun trustedCount(n: Int) = t("$n دستگاه مورد اعتماد", "$n trusted device(s)")
+    val notifAskTitle get() = t("درخواست اتصال جدید", "New connection request")
+
+    // Receive / radar
+    val searching get() = t("در حال جستجوی دستگاه‌های اطراف…", "Looking for devices nearby…")
+    val tapToConnect get() = t("برای اتصال لمس کنید", "Tap to connect")
+    val nothingFound get() = t("دستگاهی پیدا نشد. با کیوآر یا کد وصل شوید.", "No device found. Connect with a QR or a code.")
+    val scanQr get() = t("اسکن کیوآر", "Scan QR")
+    val enterCode get() = t("وارد کردن کد", "Enter code")
+    val permNearby get() = t("برای پیدا کردن دستگاه‌های اطراف، مجوز «دستگاه‌های اطراف» لازم است.", "Allow “Nearby devices” so we can find phones around you.")
+    val permGrant get() = t("اجازه دادن", "Grant access")
+    val btOffNote get() = t("بلوتوث خاموش است.", "Bluetooth is off.")
+    val btTurnOn get() = t("روشن کردن بلوتوث", "Turn on Bluetooth")
+
+    // Scanner
+    val scanTitle get() = t("اسکن کیوآر", "Scan QR")
+    val scanPrompt get() = t("کیوآر را داخل کادر قرار دهید", "Point the camera at the QR code")
+    val scanInvalid get() = t("این کیوآر مربوط به هات‌شیر نیست", "This isn't a HotShare QR code")
+    val camPerm get() = t("برای اسکن کیوآر دسترسی به دوربین لازم است.", "Camera access is needed to scan the QR code.")
+    val torch get() = t("چراغ قوه", "Torch")
+
+    // Code entry
+    val codeTitle get() = t("کد ۸ رقمی", "8-digit code")
+    val codeSub get() = t("کدی که روی گوشی میزبان نمایش داده می‌شود را وارد کنید", "Type the code shown on the host phone")
+
+    // Connect flow
+    val connectingTo get() = t("در حال اتصال به", "Connecting to")
+    val stageRequest get() = t("درخواست از میزبان", "Asking the host")
+    val stageWifi get() = t("اتصال به وای‌فای", "Joining Wi-Fi")
+    val stageVerify get() = t("بررسی میزبان و کد", "Checking host & code")
+    val stageTunnel get() = t("ساخت تونل امن وی‌پی‌ان", "Creating secure tunnel")
+    val connected get() = t("متصل شدید", "You're connected")
+    fun routedVia(h: String) = if (fa) "اینترنت شما از وی‌پی‌ان «$h» عبور می‌کند" else "Your traffic goes through $h's VPN"
+    val duration get() = t("مدت اتصال", "Duration")
+    val disconnect get() = t("قطع اتصال", "Disconnect")
+    val retry get() = t("تلاش دوباره", "Try again")
+    val failedTitle get() = t("اتصال برقرار نشد", "Couldn't connect")
+
+    val errCode get() = t("کد اشتباه است یا میزبان کد را عوض کرده. کد جدید را بگیر.", "Wrong code, or the host changed it. Get the new code.")
+    val errUnreach get() = t("میزبان در دسترس نیست. مطمئن شوید میزبان اشتراک را شروع کرده است.", "Host not reachable. Make sure the host has started sharing.")
+    val errNative get() = t("موتور تونل در این نسخه نصب نشده یا اجرا نشد.", "The tunnel engine is missing or failed to start.")
+    val errVpn get() = t("مجوز وی‌پی‌ان داده نشد.", "VPN permission was not granted.")
+    val errLost get() = t("ارتباط با میزبان قطع شد.", "Connection to the host was lost.")
+    val errWifiPass get() = t("به وای‌فای میزبان وصل نشد. رمز هات‌اسپات اشتباه است یا عوض شده، یا میزبان دور است.", "Couldn't join the host's Wi-Fi. The hotspot password is wrong or was changed, or the host is out of range.")
+    val errWifiLost get() = t("از وای‌فای میزبان جدا شدی (هات‌اسپات خاموش شد، دور شدی یا رمزش عوض شد).", "You left the host's Wi-Fi (hotspot turned off, out of range, or its password changed).")
+    val errHostStopped get() = t("وای‌فای وصل است ولی میزبان اشتراک را متوقف کرده یا وی‌پی‌ان را بسته است.", "Wi-Fi is fine, but the host stopped sharing or closed the VPN.")
+    val openWifiSettings get() = t("باز کردن تنظیمات وای‌فای", "Open Wi-Fi settings")
+    val errQr get() = t("کیوآر نامعتبر است.", "Invalid QR code.")
+    val errDenied get() = t("میزبان درخواست را رد کرد یا پاسخ نداد.", "The host declined or didn't answer.")
+    val errBle get() = t("ارتباط بلوتوثی با میزبان برقرار نشد. دوباره تلاش کنید یا از کیوآر استفاده کنید.", "Couldn't reach the host over Bluetooth. Try again or use the QR code.")
+    val errWifi get() = t("اتصال به وای‌فای میزبان انجام نشد.", "Couldn't join the host's Wi-Fi.")
+    val errCanceled get() = t("اتصال لغو شد.", "Connection canceled.")
+
+    // Menu / settings
+    val menuTitle get() = t("منو", "Menu")
+    val theme get() = t("پوسته", "Theme")
+    val themeSystem get() = t("سیستم", "System")
+    val themeLight get() = t("روشن", "Light")
+    val themeDark get() = t("تیره", "Dark")
+    val autoHotspot get() = t("هات‌اسپات خودکار", "Auto hotspot")
+    val autoHotspotDesc get() = t("هات‌اسپات اختصاصی برنامه را خودکار می‌سازد", "Creates an app hotspot automatically")
+    val autoStart get() = t("شروع خودکار اشتراک", "Auto-start sharing")
+    val autoStartDesc get() = t("وقتی هات‌اسپات روشن شد", "When your hotspot turns on")
+    val autoApprove get() = t("تأیید خودکار دستگاه‌ها", "Approve devices automatically")
+    val autoApproveDesc get() = t("بدون پرسیدن، اتصال دستگاه‌های نزدیک را بپذیر", "Accept nearby devices without asking")
+    val hotspotDetails get() = t("مشخصات هات‌اسپات", "Hotspot details")
+    val hotspotDetailsDesc get() = t("نام و رمز هات‌اسپات گوشی را یک‌بار ذخیره کنید", "Save your phone hotspot name and password once")
+    val keepOn get() = t("روشن ماندن صفحه", "Keep screen on")
+    val keepOnDesc get() = t("هنگام اشتراک یا اتصال", "While sharing or connected")
+    val battery get() = t("بهینه‌سازی باتری", "Battery optimization")
+    val batteryDesc get() = t("برای اینکه اشتراک در پس‌زمینه قطع نشود", "So sharing isn't stopped in the background")
+    val regen get() = t("ساخت کد جدید", "Generate new code")
+    val regenDesc get() = t("دستگاه‌های قبلی دیگر نمی‌توانند وصل شوند", "Previously paired devices can no longer connect")
+    val save get() = t("ذخیره", "Save")
+    val privacyTitle get() = t("حریم خصوصی", "Privacy")
+    val aboutTitle get() = t("درباره‌ی برنامه", "About")
+    val version get() = t("نسخه", "Version")
+    val privacy get() = t(
+        "هات‌شیر هیچ داده‌ای جمع‌آوری نمی‌کند، تبلیغ ندارد و به سرور خارجی وصل نمی‌شود. ترافیک فقط بین دو گوشی و با کد اتصال رد‌وبدل می‌شود. کد را فقط به افراد مورد اعتماد بدهید.",
+        "HotShare collects no data, shows no ads and talks to no external server. Traffic only flows between the two phones, protected by the pairing code. Share the code only with people you trust.")
+
+    // Notifications
+    val notifTitle get() = t("هات‌شیر در حال اشتراک‌گذاری است", "HotShare is sharing your VPN")
+    val notifText get() = t("برای توقف، دکمه‌ی زیر را بزنید", "Tap stop to end sharing")
+    // Device dashboard
+    val disconnectDevice get() = t("قطع اتصال", "Disconnect")
+    val blockDevice get() = t("مسدود کردن", "Block")
+    val unblockDevice get() = t("رفع مسدودی", "Unblock")
+    val priorityHigh get() = t("اولویت بالا", "High priority")
+    val priorityNormal get() = t("اولویت عادی", "Normal priority")
+    val waitingApproval get() = t("در انتظار تأیید شما", "Waiting for your approval")
+    val overQuotaLabel get() = t("سقف حجم تمام شد", "Data limit reached")
+    val unlimited get() = t("نامحدود", "Unlimited")
+    fun speedLimitLabel(bps: Long) = t("سرعت: ", "Speed: ") + (if (bps <= 0) unlimited else digits("${bps / 1000}") + t(" کیلوبایت بر ثانیه", " KB/s"))
+    fun dataLimitLabel(b: Long) = t("حجم: ", "Data: ") + (if (b <= 0) unlimited else if (b >= 1L shl 30) digits("${b shr 30}") + t(" گیگابایت", " GB") else digits("${b shr 20}") + t(" مگابایت", " MB"))
+    fun pingLabel(ms: Int) = if (ms < 0) "—" else digits("$ms") + t(" میلی‌ثانیه", " ms")
+    val speedNow get() = t("سرعت لحظه‌ای", "Live speed")
+    val deviceHot get() = t("گوشی داغ شده؛ سرعت اشتراک ممکن است کم شود. گوشی را خنک کنید.", "The phone is hot; sharing may slow down. Let it cool.")
+    val clientNotifTitle get() = t("هات‌شیر — دریافت وی‌پی‌ان", "HotShare — receiving VPN")
+    val clientConnecting get() = t("در حال اتصال…", "Connecting…")
+    val clientConnected get() = t("متصل است؛ اینترنت از وی‌پی‌ان میزبان می‌آید", "Connected; internet comes through the host's VPN")
+    val clientReconnecting get() = t("ارتباط قطع شد؛ در حال اتصال مجدد…", "Connection lost; reconnecting…")
+    // Windows installer
+    val winTitle get() = t("نسخه ویندوز", "Windows version")
+    val winMenuDesc get() = t("فایل نصب واقعی را ذخیره یا برای کامپیوتر بفرست", "Save the real installer or send it to a PC")
+    val winWhat get() = t("نسخه‌ی ویندوز هم وی‌پی‌ان می‌گیرد و هم می‌دهد: به گوشی یا به کامپیوتر دیگر.", "The Windows version both receives and shares: with a phone or another computer.")
+    val winSave get() = t("ذخیره در حافظه‌ی گوشی", "Save to phone storage")
+    val winShare get() = t("ارسال (بلوتوث، اشتراک نزدیک، یواس‌بی، پیام‌رسان…)", "Send (Bluetooth, Nearby Share, USB, messengers…)")
+    val winSaved get() = t("فایل نصب ذخیره شد", "Installer saved")
+    val winSaveFailed get() = t("ذخیره انجام نشد", "Could not save")
+    val winMissing get() = t("فایل نصب ویندوز در این نسخه‌ی برنامه نیست.", "The Windows installer is not included in this build.")
+    val winStepsTitle get() = t("روی کامپیوتر چه کنم؟", "What to do on the PC")
+    val winSteps get() = t("۱) فایل را با کابل، بلوتوث یا اشتراک نزدیک به کامپیوتر بفرستید.\n۲) روی آن دو بار کلیک کنید (اگر ویندوز هشدار داد، «راهنما ← خطاها و مشکلات» را ببینید).\n۳) هات‌شیر را از منوی شروع باز کنید.", "1) Send the file to the PC by cable, Bluetooth or Nearby Share.\n2) Double-click it (if Windows warns, see Guide → Errors and problems).\n3) Open HotShare from the Start menu.")
+    // Sharing limits / power
+    val allowPrivate get() = t("اجازه‌ی دسترسی به شبکه‌های خصوصی", "Allow private networks")
+    val allowPrivateDesc get() = t("خاموش (امن‌تر): دستگاه‌های دریافت‌کننده نمی‌توانند به خود گوشی یا شبکه‌ی محلی (نشانی‌های ۱۰ و ۱۹۲٫۱۶۸) برسند.", "Off (safer): receivers cannot reach this phone itself or local networks (10.x, 192.168.x).")
+    val appliesNextStart get() = t("با شروع بعدی اشتراک اعمال می‌شود", "Applies the next time sharing starts")
+    fun maxDevicesTitle(c: Int) = t("حداکثر دستگاه هم‌زمان: ${n(c)}", "Max devices at once: $c")
+    val maxDevicesDesc get() = t("برای تغییر بزن؛ دستگاه‌های بیشتر رد می‌شوند و منابع گوشی حفظ می‌شود.", "Tap to change; extra devices are refused to protect the phone.")
+    fun globalLimitTitle(kb: Int) = t("سقف سرعت کل: ", "Total speed cap: ") + (if (kb <= 0) unlimited else if (kb >= 1024) digits("${kb / 1024}") + t(" مگابایت بر ثانیه", " MB/s") else digits("$kb") + t(" کیلوبایت بر ثانیه", " KB/s"))
+    val globalLimitDesc get() = t("برای تغییر بزن؛ همین حالا اعمال می‌شود (دستگاه‌های با اولویت بالا مستثنا هستند).", "Tap to change; applies immediately (high-priority devices are exempt).")
+    val quietWarnings get() = t("بی‌صدا کردن هشدار حجم", "Silence data-limit warnings")
+    val quietWarningsDesc get() = t("اعلان «نزدیک سقف حجم» نمایش داده نشود.", "Don't show “close to data limit” notifications.")
+    val lowPower get() = t("حالت کم‌مصرف", "Low-power mode")
+    val lowPowerDesc get() = t("وضعیت را کندتر به‌روز می‌کند تا باتری کمتر مصرف شود.", "Refreshes status less often to save battery.")
+    // Guide + troubleshooting
+    val dgTitle get() = t("عیب‌یابی", "Troubleshooting")
+    val dgMenuDesc get() = t("بررسی وی‌پی‌ان، باتری، مجوزها و گزارش فنی", "Check VPN, battery, permissions; technical report")
+    val dgRecheck get() = t("بررسی دوباره", "Check again")
+    val dgShare get() = t("اشتراک گزارش فنی", "Share technical report")
+    val dgPrivacy get() = t("گزارش شامل کد، رمز، نام دستگاه‌ها و محتوای ترافیک نیست.", "The report contains no codes, passwords, device names or traffic.")
+    val dgVpn get() = t("وی‌پی‌ان روی این گوشی روشن است", "A VPN is on this phone")
+    val dgVpnFix get() = t("برای اشتراک‌گذاری، اول وی‌پی‌ان را روی گوشی میزبان روشن کن. (روی گوشی دریافت‌کننده، وی‌پی‌ان دیگری نباید روشن باشد.)", "To share, turn on the VPN on the host phone first. (On the receiving phone no other VPN may be on.)")
+    val dgBattery get() = t("بهینه‌سازی باتری برای هات‌شیر خاموش است", "Battery optimization is off for HotShare")
+    val dgBatteryFix get() = t("ممکن است سیستم با خاموش شدن صفحه برنامه را متوقف کند. منو ← تنظیمات عمومی ← باتری را باز کن و هات‌شیر را «بدون محدودیت» کن.", "The system may stop the app when the screen is off. Menu → General → Battery and set HotShare to “Unrestricted”.")
+    val dgNotif get() = t("مجوز اعلان‌ها", "Notification permission")
+    val dgNotifFix get() = t("بدون آن وضعیت و دکمه‌ی توقف در اعلان دیده نمی‌شود. از تنظیمات برنامه ← اعلان‌ها روشنش کن.", "Without it the status and stop button are not shown. Enable it in App settings → Notifications.")
+    val dgBt get() = t("مجوز بلوتوث / دستگاه‌های نزدیک", "Bluetooth / nearby devices permission")
+    val dgBtFix get() = t("فقط برای رادار لازم است؛ می‌توانی از کیوآر یا کد استفاده کنی یا مجوز را از تنظیمات برنامه بدهی.", "Only needed for the radar; use QR or code, or grant it in App settings.")
+    val dgCamera get() = t("مجوز دوربین", "Camera permission")
+    val dgCameraFix get() = t("فقط برای اسکن کیوآر لازم است و هنگام اسکن درخواست می‌شود.", "Only needed to scan a QR; it is requested when you scan.")
+    val dgHost get() = t("اشتراک در حال اجراست", "Sharing is running")
+    val dgHostFix get() = t("اگر قصد اشتراک داری: «اشتراک وی‌پی‌ان» ← «شروع اشتراک».", "If you want to share: “Share VPN” → “Start sharing”.")
+    val dgHostVpn get() = t("وی‌پی‌ان میزبان فعال است", "The host VPN is active")
+    val dgHostVpnFix get() = t("وی‌پی‌ان گوشی قطع شده؛ دستگاه‌های دیگر اینترنت وی‌پی‌ان نمی‌گیرند. وی‌پی‌ان را دوباره وصل کن.", "The phone's VPN is off; other devices get no VPN internet. Reconnect the VPN.")
+    val dgHot get() = t("دمای گوشی عادی است", "Phone temperature is normal")
+    val quotaNear get() = t("نزدیک سقف حجم این دستگاه شده‌اید", "This device is close to its data limit")
+    val quotaReached get() = t("سقف حجم این دستگاه تمام شد و اتصال قطع شد", "This device reached its data limit and was disconnected")
+    val notifStop get() = t("توقف", "Stop")
+
+    // ───────────── Numbers ─────────────
+    fun n(i: Int): String =
+        if (fa) i.toString().map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("") else i.toString()
+
+    // ───────────── Language ─────────────
+    val language get() = t("زبان", "Language")
+    val langFa get() = "فارسی"
+    val langEn get() = "English"
+    val secLook get() = t("زبان و ظاهر", "Language & look")
+
+    // ───────────── Fix-it actions ─────────────
+    val fixTurnOn get() = t("روشن کردن", "Turn on")
+    val fixGrant get() = t("اجازه دادن", "Allow")
+    val fixOpen get() = t("باز کردن", "Open")
+    val tapToFix get() = t("لمس کن تا روشن شود", "Tap to turn on")
+    val wifiOffNote get() = t("وای‌فای خاموش است؛ برای اتصال به میزبان لازم است.", "Wi-Fi is off. It's needed to join the host.")
+    val turnOnWifi get() = t("روشن کردن وای‌فای", "Turn on Wi-Fi")
+
+    // ───────────── Setup screen ─────────────
+    val setupTitle get() = t("آماده‌سازی دستگاه", "Get your phone ready")
+    val setupIntro get() = t(
+        "اندروید اجازه نمی‌دهد برنامه‌ها بی‌صدا بلوتوث یا وای‌فای را روشن کنند. برای هر مورد نارنجی دکمه‌اش را بزن؛ پنجره‌ی خود اندروید باز می‌شود و فقط «اجازه» را بزن.",
+        "Android doesn't let apps switch Bluetooth or Wi-Fi on silently. Tap the button on any orange item; Android shows its own prompt and you just tap Allow.")
+    val setupReceiverTitle get() = t("اگر می‌خواهی وی‌پی‌ان بگیری", "If you want to get a VPN")
+    val setupHostTitle get() = t("اگر می‌خواهی وی‌پی‌ان بدهی", "If you want to share a VPN")
+    val setupAllReady get() = t("همه‌چیز آماده است", "All set")
+    val reqNearby get() = t("مجوز دستگاه‌های اطراف", "Nearby devices permission")
+    val reqNearbyDesc get() = t("برای پیدا کردن گوشی‌های نزدیک", "To find phones around you")
+    val reqHostPerm get() = t("مجوزهای اشتراک", "Sharing permissions")
+    val reqHostPermDesc get() = t("بلوتوث، هات‌اسپات و اعلان", "Bluetooth, hotspot and notifications")
+    val reqBluetooth get() = t("بلوتوث", "Bluetooth")
+    val reqBluetoothClientDesc get() = t("تا میزبان روی رادار پیدا شود", "So the host shows up on the radar")
+    val reqBluetoothHostDesc get() = t("تا گوشی‌های اطراف تو را ببینند", "So nearby phones can see you")
+    val reqWifi get() = t("وای‌فای", "Wi-Fi")
+    val reqWifiDesc get() = t("برای وصل شدن به هات‌اسپات میزبان", "To join the host's hotspot")
+    val reqCamera get() = t("دوربین", "Camera")
+    val reqCameraDesc get() = t("فقط برای اسکن کیوآر (اختیاری)", "Only for scanning QR codes (optional)")
+    val reqVpn get() = t("وی‌پی‌ان روشن", "VPN on")
+    val reqVpnDesc get() = t("برنامه وی‌پی‌ان خودت را روشن کن", "Turn on your own VPN app")
+    val reqHotspot get() = t("هات‌اسپات", "Hotspot")
+    val reqHotspotDesc get() = t("اگر هات‌اسپات خودکار کار نکرد، دستی روشنش کن", "If the auto hotspot doesn't work, turn it on manually")
+    val reqBattery get() = t("بهینه‌سازی باتری", "Battery optimization")
+    val reqBatteryDesc get() = t("تا اشتراک در پس‌زمینه قطع نشود (پیشنهادی)", "So sharing isn't stopped in the background (recommended)")
+
+    // ───────────── Privacy screen ─────────────
+    val privacyIntro get() = t("چه چیزی با اطلاعات تو اتفاق می‌افتد؟", "What happens to your data?")
+
+    // ───────────── Menu pages ─────────────
+    val menuSetupDesc get() = t("بلوتوث، وای‌فای، مجوزها و وی‌پی‌ان", "Bluetooth, Wi-Fi, permissions and VPN")
+    val menuShare get() = t("تنظیمات اشتراک", "Sharing settings")
+    val menuShareDesc get() = t("هات‌اسپات، تأیید دستگاه‌ها، کد اتصال", "Hotspot, approvals, connection code")
+    val menuLookDesc get() = t("زبان و پوسته", "Language and theme")
+    val menuGeneral get() = t("عمومی", "General")
+    val menuGeneralDesc get() = t("صفحه و باتری", "Screen and battery")
+
+    // ───────────── Wi-Fi guide (receiver) ─────────────
+    val wgTitle get() = t("به وای‌فای میزبان وصل شو", "Join the host's Wi-Fi")
+    val wgNetwork get() = t("نام وای‌فای", "Wi-Fi name")
+    val wgPassword get() = t("رمز", "Password")
+    val wgUnknownName get() = t("هات‌اسپات گوشی میزبان", "The host phone's hotspot")
+    val wgAskName get() = t("نامش را از میزبان بپرس؛ میزبان آن را در صفحه‌ی «اشتراک وی‌پی‌ان» می‌بیند.", "Ask the host for its name; the host sees it on the Share VPN screen.")
+    fun wgSteps(name: String?, hasPass: Boolean): List<String> = if (fa) listOf(
+        "دکمه‌ی «باز کردن تنظیمات وای‌فای» را بزن.",
+        if (name != null) "«$name» را انتخاب کن." else "هات‌اسپات گوشی میزبان را انتخاب کن.",
+        if (hasPass) "رمز بالا را وارد کن و وصل شو." else "رمز را از میزبان بگیر، وارد کن و وصل شو.",
+        "به برنامه برگرد؛ خودش ادامه می‌دهد."
+    ) else listOf(
+        "Tap “Open Wi-Fi settings”.",
+        if (name != null) "Pick “$name”." else "Pick the host phone's hotspot.",
+        if (hasPass) "Enter the password above and connect." else "Get the password from the host, enter it and connect.",
+        "Come back to the app; it continues by itself."
+    )
+    val wgWaiting get() = t("منتظر وصل شدن تو به آن وای‌فای هستم و خودکار بررسی می‌کنم…", "Waiting for you to join it; checking automatically…")
+    val wgRetryAuto get() = t("تلاش دوباره برای اتصال خودکار", "Try joining automatically again")
+    fun wgReason(r: ir.mrpc.hotshare.client.WifiReason, expected: String?, current: String?): String {
+        val e = expected ?: ""
+        val c = current ?: ""
+        return when (r) {
+            ir.mrpc.hotshare.client.WifiReason.NOT_CONNECTED ->
+                t("الان به هیچ وای‌فایی وصل نیستی.", "You're not on any Wi-Fi right now.")
+            ir.mrpc.hotshare.client.WifiReason.WRONG_NETWORK ->
+                if (expected != null && current != null) t("الان به «$c» وصلی، ولی باید به «$e» وصل شوی.", "You're on “$c”, but you must be on “$e”.")
+                else if (current != null) t("الان به «$c» وصلی و میزبان آنجا نیست.", "You're on “$c” and the host isn't there.")
+                else t("وای‌فای فعلی‌ات هات‌اسپات میزبان نیست.", "Your current Wi-Fi isn't the host's hotspot.")
+            ir.mrpc.hotshare.client.WifiReason.JOIN_FAILED ->
+                t("اتصال خودکار به «$e» انجام نشد. رمز اشتباه است یا میزبان آن را عوض کرده، یا گوشی میزبان دور است.", "Joining “$e” automatically failed. The password is wrong or was changed by the host, or the host is out of range.")
+            ir.mrpc.hotshare.client.WifiReason.NOT_HOST ->
+                t("به یک وای‌فای وصلی ولی گوشی میزبان در آن پیدا نشد. مطمئن شو به هات‌اسپات میزبان وصلی و میزبان «شروع اشتراک» را زده است.", "You're on a Wi-Fi but the host phone wasn't found on it. Make sure you joined the host's hotspot and the host tapped Start sharing.")
+        }
+    }
+
+    // ───────────── Host: hotspot name ─────────────
+    val hostHotspotName get() = t("نام هات‌اسپات", "Hotspot name")
+    val hostHotspotNotSet get() = t("ثبت نشده", "Not set")
+    val hostHotspotEdit get() = t("ثبت", "Set")
+    val hostHotspotHint get() = t("نام و رمز هات‌اسپات را ثبت کن تا گوشی دوم نام را ببیند و بتواند خودکار وصل شود.", "Save the hotspot name and password so the other phone sees the name and can join automatically.")
+
+    // ---- Two connection modes: phone / computer ----
+    val menuSecConnect get() = t("اتصال", "Connection")
+    val menuSecApp get() = t("برنامه", "App")
+    val menuSecAbout get() = t("اطلاعات", "Info")
+    val pasteLink get() = t("چسباندن لینک", "Paste link")
+    val linkInvalid get() = t("لینک معتبر نیست. پیوند هات‌شیر را کپی کن.", "Not a valid link. Copy a hotshare:// link.")
+    fun reconnectTo(n: String) = t("اتصال دوباره به $n", "Reconnect to $n")
+    val copyLink get() = t("کپی لینک", "Copy link")
+    val stepNetwork get() = t("شبکه", "Network")
+    val shareOverWifi get() = t("روی همین وای‌فای هم می‌شود اشتراک داد", "Sharing over this Wi-Fi works too")
+    val shareOverWifiNote get() = t("دستگاه دیگر باید به همین وای‌فای وصل باشد.", "The other device must be on this same Wi-Fi.")
+    val pickMode get() = t("چه چیزی را به چه چیزی وصل می‌کنید؟", "What are you connecting?")
+    val modePP get() = t("گوشی به گوشی", "Phone to phone")
+    val modePPDesc get() = t("یک گوشی وی‌پی‌ان می‌دهد، دیگری می‌گیرد", "One phone shares, the other receives")
+    val modePC get() = t("گوشی به کامپیوتر", "Phone to computer")
+    val modePCDesc get() = t("این گوشی وی‌پی‌ان می‌دهد، کامپیوتر می‌گیرد", "This phone shares, the computer receives")
+    val modeCP get() = t("کامپیوتر به گوشی", "Computer to phone")
+    val modeCPDesc get() = t("کامپیوتر وی‌پی‌ان می‌دهد، این گوشی می‌گیرد", "The computer shares, this phone receives")
+    val modeCC get() = t("کامپیوتر به کامپیوتر", "Computer to computer")
+    val modeCCDesc get() = t("با نسخه‌ی ویندوز", "With the Windows version")
+    val whichPhone get() = t("این گوشی کدام طرف است؟", "Which side is this phone?")
+    val onNetwork get() = t("در شبکه", "On the network")
+    val notConnectedTitle get() = t("وصل نشدید؟", "Not connected?")
+    val otherWays get() = t("روش‌های دیگر", "Other ways")
+    val senderIp get() = t("آی‌پی فرستنده", "Sender IP")
+    val tabQr get() = t("کیوآر", "QR")
+    val tabCode get() = t("کد", "Code")
+    val myIp get() = t("آی‌پی این گوشی", "This phone’s IP")
+    val turnOffAuto get() = t("خاموش کردن بعد از توقف", "Switch off after stopping")
+    val turnOffAutoDesc get() = t("بلوتوث خاموش می‌شود و بقیه پیشنهاد می‌شوند", "Bluetooth goes off and the rest is offered")
+    val stoppedTitle get() = t("اشتراک متوقف شد", "Sharing stopped")
+    val stoppedStillOn get() = t("این‌ها هنوز روشن‌اند. اندروید اجازه نمی‌دهد برنامه خودش خاموششان کند؛ با هر دکمه صفحه‌ی مربوط باز می‌شود.", "These are still on. Android doesn’t let an app switch them off by itself; each button opens the right page.")
+    val stoppedAllOff get() = t("همه چیز خاموش است.", "Everything is off.")
+    val offHotspot get() = t("خاموش کردن هات‌اسپات", "Turn off hotspot")
+    val offBluetooth get() = t("خاموش کردن بلوتوث", "Turn off Bluetooth")
+    val offWifi get() = t("خاموش کردن وای‌فای", "Turn off Wi-Fi")
+    val offVpn get() = t("خاموش کردن وی‌پی‌ان", "Turn off VPN")
+    val done get() = t("تمام", "Done")
+    val problems get() = t("خطاها و مشکلات", "Errors and problems")
+
+    /** Persian digits in the Persian interface (codes and addresses included). */
+    fun digits(x: String): String = if (!fa) x else x.map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("")
+}

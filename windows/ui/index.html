@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HotShare</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Vz;src:url(/font-regular.ttf);font-weight:400}
+@font-face{font-family:Vz;src:url(/font-bold.ttf);font-weight:700}
+:root{--bg:#F4F5F7;--card:#fff;--text:#1A1D23;--sub:#8A9099;--line:#ECEEF1;--blue:#1B7CF6;--soft:#EAF3FF;--ok:#12B76A;--warn:#F79009;--bad:#F04438;color-scheme:light}
+:root[data-t=dark]{--bg:#0F1115;--card:#191C22;--text:#ECEEF2;--sub:#8D94A0;--line:#272B33;--soft:#16263D;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:14px/1.75 Vz,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+html[lang=en] body{font-family:"Segoe UI",Vz,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#side{position:fixed;inset-block:0;inset-inline-start:0;width:208px;background:var(--card);border-inline-end:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:0 8px 18px}
+#side button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--sub);text-align:start;width:100%}
+#side button.on{background:var(--soft);color:var(--blue);font-weight:700}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{margin-inline-start:208px;padding:26px 28px 40px;max-width:1000px}
+h1{font-size:21px;margin-bottom:4px}h2{font-size:15px;margin-bottom:10px}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.grid2>.card{margin:0}
+.mb{margin-bottom:14px}
+.circles{display:flex;justify-content:center;gap:72px;padding:14px 0 6px}
+.circle{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.circle span{width:96px;height:96px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;transition:transform .15s}
+.circle:hover span{transform:scale(1.05)}.circle svg.i{width:40px;height:40px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--bg);text-align:start;width:100%}
+.mode:hover{background:var(--soft)}.mode b{display:block}
+.mode .d{display:flex;align-items:center;gap:4px;color:var(--blue)}
+.caps{display:flex;flex-wrap:wrap;gap:8px}
+.cap{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px}
+.cap i{width:8px;height:8px;border-radius:50%;background:var(--ok)}.cap.no i{background:var(--sub)}.cap.warn i{background:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:10px;padding:10px 22px;font-weight:700}
+.btn.w{width:100%}.btn.soft{background:var(--soft);color:var(--blue)}.btn.red{background:#F044381a;color:var(--bad)}.btn.sm{padding:5px 14px;font-size:13px}
+.link{color:var(--blue);font-weight:700;padding:4px 0}
+input[type=text]{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);direction:ltr;text-align:center;margin-bottom:10px}
+input.code{font-size:24px;letter-spacing:6px}input.code::placeholder{letter-spacing:0;font-size:14px}
+select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.radar{position:relative;height:330px;border-radius:14px;overflow:hidden;background:var(--blue);color:#fff;margin-bottom:14px}
+.radar .ring{position:absolute;left:50%;top:50%;border:1px solid #ffffff40;border-radius:50%;transform:translate(-50%,-50%)}
+.radar .wave{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:#ffffff30;animation:wave 2.8s ease-out infinite}
+.radar .wave+.wave{animation-delay:1.4s}
+@keyframes wave{from{transform:scale(.18);opacity:1}to{transform:scale(1);opacity:0}}
+.radar .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.radar .me svg.i{width:34px;height:34px}
+.radar p{position:absolute;inset-inline:0;bottom:12px;text-align:center;padding:0 14px}
+.peer{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;color:#fff;max-width:140px}
+.peer span{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:20px}
+.qr{background:#fff;border-radius:12px;padding:12px;width:216px;margin:8px auto}.qr svg{display:block;width:100%;height:auto}
+.digits{display:flex;gap:6px;justify-content:center;direction:ltr;margin:14px 0}
+.digits b{width:34px;height:46px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.digits b:nth-child(4){margin-right:12px}
+.center{text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>div:first-child{min-width:0}
+.sw{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw:checked{background:var(--blue)}.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw:checked:after{inset-inline-start:21px}
+.note{border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13px;background:#F7900918}
+.note.bad{background:#F0443818}.note.ok{background:#12B76A18}
+.status{text-align:center;padding:30px 18px}
+.status .o{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--blue);color:#fff}
+.status .o.ok{background:var(--ok)}.status .o.bad{background:var(--bad)}.status .o svg.i{width:42px;height:42px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:16px}
+canvas.ch{width:100%;height:80px;display:block;margin-top:10px}
+video{width:100%;border-radius:12px;background:#000;max-height:260px;object-fit:cover;margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:7px 14px;border-radius:99px;background:var(--card);color:var(--sub)}
+.tabs button.on{background:var(--blue);color:#fff;font-weight:700}
+.step{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.step h3{font-size:14px;display:flex;gap:10px;align-items:center}
+.step h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.step p{color:var(--sub);margin-top:6px;padding-inline-start:36px}
+.step img{border-radius:12px;border:1px solid var(--line);flex:none}
+.step img.pc{width:340px}.step img.ph{width:170px}
+details{border-bottom:1px solid var(--line);padding:9px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:700}details p{color:var(--sub);margin-top:4px}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+#modal.on{display:flex}#modal .card{width:360px;margin:0}
+@media (max-width:760px){
+ #side{inset-block:auto 0;width:100%;flex-direction:row;padding:6px;border:0;border-top:1px solid var(--line)}
+ .brand{display:none}#side button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;justify-content:center}
+ main{margin:0;padding:18px 14px 90px}.grid2,.modes{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+ .circles{gap:36px}.step{flex-direction:column}.step img.pc{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="side"></nav>
+<main id="main"></main>
+<div id="modal"></div>
+<script src="/jsQR.js"></script>
+<script src="/qrcode.js"></script>
+<script>
+const TOKEN="__TOKEN__";
+const D={
+fa:{app:"هات‌شیر",home:"خانه",share:"اشتراک",receive:"دریافت",guide:"راهنما",set:"تنظیمات",
+ doShare:"اشتراک وی‌پی‌ان",doReceive:"دریافت وی‌پی‌ان",pick:"چه چیزی را به چه چیزی وصل می‌کنید؟",phone:"گوشی",pc:"کامپیوتر",
+ m:{pp:["گوشی به گوشی","هر دو طرف برنامه‌ی موبایل"],pc:["گوشی به کامپیوتر","گوشی وی‌پی‌ان می‌دهد، این کامپیوتر می‌گیرد"],cp:["کامپیوتر به گوشی","این کامپیوتر وی‌پی‌ان می‌دهد، گوشی می‌گیرد"],cc:["کامپیوتر به کامپیوتر","یکی اشتراک می‌گذارد، دیگری دریافت می‌کند"]},
+ cam:"دوربین",camNo:"دوربین ندارد",net:"شبکه",netNo:"شبکه وصل نیست",bt:"بلوتوث",btNo:"بلوتوث ندارد",vpn:"وی‌پی‌ان روشن است",vpnNo:"وی‌پی‌ان پیدا نشد",
+ radar:"در حال جستجوی دستگاه‌های اطراف…",radarHint:"دستگاه فرستنده باید در همین شبکه باشد.",notFound:"وصل نشدید؟ یکی از این دو راه را انتخاب کنید",
+ qr:"اسکن کیوآر",qrHint:"کیوآر روی دستگاه فرستنده را جلوی دوربین بگیرید.",openCam:"باز کردن دوربین",stopCam:"بستن دوربین",noCam:"این کامپیوتر دوربین ندارد. از کد استفاده کنید.",camDenied:"اجازه‌ی دوربین داده نشد.",openCamSet:"تنظیمات دوربین",
+ code:"وارد کردن کد",codeHint:"کد ۸ رقمی دستگاه فرستنده",ipOpt:"آی‌پی فرستنده (اختیاری)",connect:"اتصال",moreIp:"نوشتن آی‌پی",moreLink:"اتصال با پیوند",linkPh:"پیوند اتصال را اینجا بچسبانید",
+ last:"اتصال دوباره به",forget:"فراموش کن",codeFor:"کد اتصال این دستگاه را وارد کنید",cancel:"انصراف",badInput:"کد باید ۸ رقم و آی‌پی درست باشد.",
+ busyShare:"این کامپیوتر در حال اشتراک‌گذاری است. برای دریافت، اول اشتراک را متوقف کنید.",busyRecv:"این کامپیوتر در حال دریافت است. برای اشتراک، اول اتصال را قطع کنید.",
+ connecting:"در حال اتصال…",s:{FIND:"پیدا کردن دستگاه فرستنده",VERIFY:"بررسی کد",TUNNEL:"تنظیم ویندوز"},
+ okTitle:"وصل شدید",recon:"ارتباط قطع شد؛ در حال اتصال دوباره…",disconnect:"قطع اتصال",down:"دریافت",up:"ارسال",ping:"تأخیر",time:"مدت",ms:"میلی‌ثانیه",
+ test:"آزمایش اینترنت",testing:"در حال آزمایش…",testOk:"اینترنت از مسیر وی‌پی‌ان کار می‌کند",exit:"آی‌پی خروجی",speed:"سرعت",mbps:"مگابیت بر ثانیه",testNo:"اینترنت نرسید. وی‌پی‌ان دستگاه فرستنده را بررسی کنید و درخواست اتصال را تأیید کنید.",
+ denied:"فرستنده بعضی درخواست‌ها را رد کرده است. روی آن دستگاه «اجازه» را بزنید.",manual:"تنظیم خودکار خاموش است؛ پروکسی را دستی روی این نشانی بگذارید:",
+ fail:"اتصال برقرار نشد",retry:"تلاش دوباره",
+ E:{NO_NETWORK:["این کامپیوتر به هیچ شبکه‌ای وصل نیست.","به وای‌فای یا هات‌اسپات دستگاه فرستنده وصل شوید."],HOST_NOT_FOUND:["دستگاه فرستنده پیدا نشد.","هر دو در یک شبکه باشند، اشتراک روشن باشد و کد درست باشد."],WRONG_CODE:["کد اشتباه است.","کد جدید را از دستگاه فرستنده بخوانید."],HOST_STOPPED:["فرستنده دیگر پاسخ نمی‌دهد.","اشتراک را روی آن دوباره شروع کنید."],WIFI_LOST:["اتصال شبکه قطع شد.","وای‌فای یا کابل را بررسی کنید."],ENGINE:["درگاه برنامه اشغال است.","در تنظیمات درگاه دیگری انتخاب کنید."],PROXY_FAILED:["ویندوز اجازه‌ی تغییر پروکسی را نداد.","پروکسی را دستی تنظیم کنید."]},
+ shareIntro:"گوشی یا کامپیوتر دیگر از اینترنت و وی‌پی‌ان این کامپیوتر استفاده می‌کند.",start:"شروع اشتراک",stop:"توقف اشتراک",
+ chkNet:"هر دو دستگاه در یک شبکه باشند",chkNetD:"یک وای‌فای مشترک، کابل، یا هات‌اسپات این کامپیوتر.",hotspot:"هات‌اسپات ویندوز",
+ chkVpn:"وی‌پی‌ان این کامپیوتر",viaAdapter:"روشن است و به دستگاه‌ها هم می‌رسد.",viaProxy:"برنامه‌ی وی‌پی‌ان در حالت پروکسی پیدا شد و از همان استفاده می‌شود.",viaDirect:"پیدا نشد. بدون آن، دستگاه‌ها فقط اینترنت معمولی می‌گیرند.",
+ portBusy:"درگاه این کد را برنامه‌ی دیگری گرفته است. «کد جدید» را بزنید.",firewall:"اگر ویندوز درباره‌ی دیوار آتش پرسید، «اجازه» را بزنید.",
+ qrTitle:"کیوآر",qrScan:"با دستگاه دیگر اسکن کنید",codeTitle:"کد",codeSay:"یا این کد را در دستگاه دیگر وارد کنید",newCode:"کد جدید",copy:"کپی",copied:"کپی شد",copyLink:"کپی پیوند",address:"آی‌پی این کامپیوتر",
+ devices:"دستگاه‌های متصل",noDevices:"هنوز دستگاهی وصل نشده است.",wants:"می‌خواهد وصل شود",allow:"اجازه",deny:"رد",block:"قطع",unblock:"رفع مسدودی",
+ stopped:"اشتراک متوقف شد",stoppedD:"درگاه و همه‌ی اتصال‌ها بسته شدند. اگر هات‌اسپات یا بلوتوث را برای اشتراک روشن کرده‌اید، از اینجا خاموش کنید.",btSet:"تنظیمات بلوتوث",done:"تمام",
+ conn:"دریافت",shr:"اشتراک",look:"ظاهر",proxy:"تنظیم خودکار پروکسی ویندوز",auto:"اتصال دوباره‌ی خودکار",port:"درگاه محلی",approve:"پذیرفتن خودکار دستگاه‌ها",approveD:"بدون پرسیدن از شما",lan:"دسترسی به شبکه‌ی داخلی",lanD:"از شروع بعدی اشتراک اعمال می‌شود",lang:"زبان",theme:"پوسته",themes:{system:"سیستم",light:"روشن",dark:"تیره"},report:"ذخیره‌ی گزارش عیب‌یابی",save:"ذخیره",quit:"قطع و خروج",ver:"نسخه",
+ netWifi:"وای‌فای",netCable:"کابل شبکه",netHot:"هات‌اسپات",netOther:"شبکه",steps:"مرحله‌ها",problems:"خطاها و مشکلات"},
+en:{app:"HotShare",home:"Home",share:"Share",receive:"Receive",guide:"Guide",set:"Settings",
+ doShare:"Share VPN",doReceive:"Get VPN",pick:"What are you connecting?",phone:"Phone",pc:"Computer",
+ m:{pp:["Phone to phone","The mobile app on both sides"],pc:["Phone to computer","The phone shares, this computer receives"],cp:["Computer to phone","This computer shares, the phone receives"],cc:["Computer to computer","One shares, the other receives"]},
+ cam:"Camera",camNo:"No camera",net:"Network",netNo:"No network",bt:"Bluetooth",btNo:"No Bluetooth",vpn:"VPN is on",vpnNo:"No VPN found",
+ radar:"Looking for devices nearby…",radarHint:"The sharing device must be on the same network.",notFound:"Not connected? Pick one of these two",
+ qr:"Scan QR",qrHint:"Hold the QR of the sharing device in front of the camera.",openCam:"Open camera",stopCam:"Close camera",noCam:"This computer has no camera. Use the code.",camDenied:"Camera access was refused.",openCamSet:"Camera settings",
+ code:"Enter code",codeHint:"8-digit code of the sharing device",ipOpt:"Sender IP (optional)",connect:"Connect",moreIp:"Type the IP",moreLink:"Connect with a link",linkPh:"Paste the connection link here",
+ last:"Reconnect to",forget:"Forget",codeFor:"Enter the connection code of this device",cancel:"Cancel",badInput:"The code must be 8 digits and the IP valid.",
+ busyShare:"This computer is sharing. Stop sharing before receiving.",busyRecv:"This computer is receiving. Disconnect before sharing.",
+ connecting:"Connecting…",s:{FIND:"Finding the sharing device",VERIFY:"Checking the code",TUNNEL:"Setting up Windows"},
+ okTitle:"You're connected",recon:"Connection lost; reconnecting…",disconnect:"Disconnect",down:"Download",up:"Upload",ping:"Latency",time:"Time",ms:"ms",
+ test:"Test internet",testing:"Testing…",testOk:"Internet works through the VPN",exit:"Exit IP",speed:"Speed",mbps:"Mbps",testNo:"No internet arrived. Check the sender's VPN and approve the request.",
+ denied:"The sender refused some requests. Press “Allow” on that device.",manual:"Automatic proxy is off; set the proxy manually to:",
+ fail:"Couldn't connect",retry:"Try again",
+ E:{NO_NETWORK:["This computer is not on any network.","Join the sender's Wi-Fi or hotspot."],HOST_NOT_FOUND:["The sharing device was not found.","Same network on both, sharing started, correct code."],WRONG_CODE:["Wrong code.","Read the new code on the sharing device."],HOST_STOPPED:["The sender stopped answering.","Start sharing on it again."],WIFI_LOST:["The network connection dropped.","Check Wi-Fi or the cable."],ENGINE:["The local port is busy.","Pick another port in Settings."],PROXY_FAILED:["Windows refused to change the proxy.","Set the proxy manually."]},
+ shareIntro:"A phone or another computer uses this computer's internet and VPN.",start:"Start sharing",stop:"Stop sharing",
+ chkNet:"Both devices on one network",chkNetD:"The same Wi-Fi, a cable, or this computer's hotspot.",hotspot:"Windows hotspot",
+ chkVpn:"VPN of this computer",viaAdapter:"It is on and reaches the other devices too.",viaProxy:"Found a VPN program in proxy mode; sharing goes through it.",viaDirect:"Not found. Without it others only get your normal internet.",
+ portBusy:"Another program uses this code's port. Press “New code”.",firewall:"If Windows asks about the firewall, press “Allow”.",
+ qrTitle:"QR",qrScan:"Scan it with the other device",codeTitle:"Code",codeSay:"Or type this code on the other device",newCode:"New code",copy:"Copy",copied:"Copied",copyLink:"Copy link",address:"This computer's IP",
+ devices:"Connected devices",noDevices:"No device yet.",wants:"wants to connect",allow:"Allow",deny:"Deny",block:"Block",unblock:"Unblock",
+ stopped:"Sharing stopped",stoppedD:"The port and all connections are closed. If you turned on the hotspot or Bluetooth for sharing, switch them off here.",btSet:"Bluetooth settings",done:"Done",
+ conn:"Receiving",shr:"Sharing",look:"Look",proxy:"Set the Windows proxy automatically",auto:"Reconnect automatically",port:"Local port",approve:"Accept devices automatically",approveD:"Without asking you",lan:"Allow local network access",lanD:"Applies the next time sharing starts",lang:"Language",theme:"Theme",themes:{system:"System",light:"Light",dark:"Dark"},report:"Save diagnostic report",save:"Save",quit:"Disconnect & exit",ver:"Version",
+ netWifi:"Wi-Fi",netCable:"Cable",netHot:"Hotspot",netOther:"Network",steps:"Steps",problems:"Errors and problems"}};
+
+/* One guide, every sentence once. Each step: [title, text, picture]. Pictures are per language. */
+const G={fa:{
+ pp:[["فرستنده: وی‌پی‌ان و اشتراک","وی‌پی‌ان گوشی را روشن کنید، «دادن وی‌پی‌ان» و بعد «شروع اشتراک» را بزنید.","ph-home"],["گیرنده: جستجو","«گرفتن وی‌پی‌ان» را بزنید و روی نام فرستنده در رادار بزنید.","ph-radar"],["اگر پیدا نشد","کیوآر فرستنده را اسکن کنید یا کد آن را وارد کنید.","ph-share"]],
+ pc:[["گوشی: اشتراک","وی‌پی‌ان را روشن و اشتراک را شروع کنید.","ph-share"],["کامپیوتر: جستجو","به وای‌فای یا هات‌اسپات گوشی وصل شوید، «دریافت» را باز کنید و گوشی را انتخاب کنید.","pc-receive"]],
+ cp:[["کامپیوتر: اشتراک","وی‌پی‌ان کامپیوتر را روشن کنید و در «اشتراک» دکمه‌ی «شروع اشتراک» را بزنید.","pc-share"],["گوشی: دریافت","«گرفتن وی‌پی‌ان» را بزنید و کامپیوتر را در رادار انتخاب کنید، یا کیوآر را اسکن کنید.","ph-radar"],["تأیید","روی کامپیوتر «اجازه» را بزنید.","pc-devices"]],
+ cc:[["کامپیوتر اول: اشتراک","وی‌پی‌ان را روشن و اشتراک را شروع کنید.","pc-share"],["کامپیوتر دوم: دریافت","در «دریافت» کامپیوتر اول را انتخاب و کد را وارد کنید.","pc-receive"],["تأیید","روی کامپیوتر اول «اجازه» را بزنید.","pc-devices"]],
+ problems:[["دستگاه پیدا نمی‌شود","هر دو در یک شبکه باشند. بعضی مودم‌ها دستگاه‌ها را از هم جدا می‌کنند؛ از هات‌اسپات استفاده کنید. دیوار آتش ویندوز باید به برنامه اجازه داده باشد."],["وصل است ولی سایت باز نمی‌شود","وی‌پی‌ان دستگاه فرستنده را روی خودش آزمایش کنید."],["بعضی برنامه‌ها از وی‌پی‌ان رد نمی‌شوند","برنامه‌هایی که پروکسی ویندوز را نادیده می‌گیرند (مثل بعضی بازی‌ها) باید دستی روی پروکسی محلی تنظیم شوند."],["هنگام نصب هشدار ویندوز می‌آید","فایل امضای دیجیتال پولی ندارد. «اطلاعات بیشتر» و بعد «اجرا» را بزنید."],["برنامه ناگهان بسته شد و اینترنت قطع است","برنامه را دوباره باز کنید تا تنظیمات پروکسی برگردد."]]},
+en:{
+ pp:[["Sender: VPN and share","Turn on the phone's VPN, tap “Share VPN”, then “Start sharing”.","ph-home"],["Receiver: search","Tap “Get VPN” and tap the sender's name on the radar.","ph-radar"],["Not found?","Scan the sender's QR or type its code.","ph-share"]],
+ pc:[["Phone: share","Turn the VPN on and start sharing.","ph-share"],["Computer: search","Join the phone's Wi-Fi or hotspot, open “Receive” and pick the phone.","pc-receive"]],
+ cp:[["Computer: share","Turn the computer's VPN on and press “Start sharing”.","pc-share"],["Phone: receive","Tap “Get VPN” and pick the computer on the radar, or scan the QR.","ph-radar"],["Approve","Press “Allow” on the computer.","pc-devices"]],
+ cc:[["First computer: share","Turn the VPN on and start sharing.","pc-share"],["Second computer: receive","Under “Receive” pick the first computer and type its code.","pc-receive"],["Approve","Press “Allow” on the first computer.","pc-devices"]],
+ problems:[["The device is not found","Both must be on one network. Some routers isolate devices; use a hotspot. Windows Firewall must have allowed the app."],["Connected but sites don't open","Test the VPN on the sharing device itself."],["Some programs skip the VPN","Programs that ignore the Windows proxy (some games) must be pointed at the local proxy by hand."],["Windows warns during install","The file has no paid signature. Choose “More info”, then “Run anyway”."],["The app closed and the internet is gone","Open it again; it restores the proxy settings."]]}};
+
+const I={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',share:'<path d="M21 3L3 10.5l7 3 3 7z M10 13.5L21 3"/>',receive:'<path d="M12 3v12m-5-5l5 5 5-5M4 17v3h16v-3"/>',guide:'<path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4zM8 9h8M8 13h6"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2m0-14l-2 2M7 17l-2 2"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/>',arrow:'<path d="M5 12h14m-6-6l6 6-6 6"/>',ok:'<path d="M4 12l5 5L20 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${I[n]}</svg>`;
+let S=null,SH={on:false,addrs:[],devices:[],via:"direct"},cfg={lang:"fa",theme:"system"},view="home",gmode="pc",peers=[],nets=[],hasLast=false,lastName="",VER="",DEV="";
+let hasCam=null,hasBt=null,stream=null,camTimer=null,testRes=null,testing=false,hist=[],prev=null,rate={up:0,down:0},rendered="";
+const form={code:"",ip:"",uri:"",ipOpen:false,linkOpen:false};
+const $=s=>document.querySelector(s),T=()=>D[cfg.lang]||D.fa;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const num=s=>cfg.lang==="fa"?String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):String(s);
+const api=(p,b)=>fetch(p,{method:"POST",headers:{"X-HS-Token":TOKEN,"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+const fmtB=b=>{const fa=cfg.lang==="fa",u=b>=2**30?[b/2**30,2,fa?"گیگابایت":"GB"]:b>=2**20?[b/2**20,1,fa?"مگابایت":"MB"]:[b/1024,0,fa?"کیلوبایت":"KB"];return num(u[0].toFixed(u[1]))+" "+u[2]};
+const dur=s=>num([Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":"));
+const netName=n=>{const t=T(),l=n.toLowerCase();return /wi-?fi|wlan|wireless/.test(l)?t.netWifi:l.includes("*")?t.netHot:/ethernet|^eth/.test(l)?t.netCable:t.netOther};
+const state=()=>S?S.s:"idle";
+
+function applyLook(){const d=cfg.theme==="dark"||(cfg.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches),h=document.documentElement;h.dataset.t=d?"dark":"light";h.lang=cfg.lang;h.dir=cfg.lang==="fa"?"rtl":"ltr";document.title=T().app}
+function nav(){const t=T();$("#side").innerHTML=`<div class="brand"><svg width="30" height="30" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#1B7CF6"/><path d="M196 300C282 300 230 212 316 212" fill="none" stroke="#fff" stroke-width="30"/><circle cx="150" cy="300" r="52" fill="#fff"/><circle cx="362" cy="212" r="52" fill="#fff"/></svg>${t.app}</div>`+["home","share","receive","guide","set"].map(k=>`<button class="${view===k?"on":""}" data-go="${k}">${ic(k)}<span>${t[k]}</span></button>`).join("")}
+function go(v){if(view!==v)stopCam();view=v;rendered="";nav();render()}
+
+/* ── pages ── */
+function homeHTML(){const t=T();
+ const mode=(k,a,b)=>`<button class="mode" data-mode="${k}"><span class="d">${ic(a)}<span style="display:inline-flex;transform:scaleX(${cfg.lang==="fa"?-1:1})">${ic("arrow")}</span>${ic(b)}</span><span><b>${t.m[k][0]}</b><span class="sub">${t.m[k][1]}</span></span></button>`;
+ const cap=(ok,yes,no,warn)=>ok===null?"":`<span class="cap ${ok?"":warn?"warn":"no"}"><i></i>${ok?yes:no}</span>`;
+ return `<div class="card"><div class="circles"><button class="circle" data-go="share"><span>${ic("share")}</span>${t.doShare}</button><button class="circle" data-go="receive"><span>${ic("receive")}</span>${t.doReceive}</button></div></div>
+ <div class="card"><h2>${t.pick}</h2><div class="modes">${mode("pc","phone","pc")}${mode("cp","pc","phone")}${mode("cc","pc","pc")}${mode("pp","phone","phone")}</div></div>
+ <div class="caps">${cap(nets.length>0,t.net,t.netNo,true)}${cap(SH.via!=="direct",t.vpn,t.vpnNo,true)}${cap(hasCam,t.cam,t.camNo)}${cap(hasBt,t.bt,t.btNo)}</div>`}
+
+function receiveHTML(){const t=T(),s=state();
+ if(SH.on)return `<h1>${t.doReceive}</h1><div class="note">${t.busyShare}</div><button class="btn red" data-act="stopShare">${t.stop}</button>`;
+ if(s==="connecting"){const o=["FIND","VERIFY","TUNNEL"],c=o.indexOf(S.stage);return `<div class="card status"><div class="o">${ic("clock")}</div><h2>${t.connecting}</h2>${o.map((k,i)=>`<p class="${i===c?"":"sub"}">${i<c?"✓ ":""}${t.s[k]}</p>`).join("")}<br><button class="btn soft" data-act="disconnect">${t.cancel}</button></div>`}
+ if(s==="failed"){const e=t.E[S.error]||["",""];return `<div class="card status"><div class="o bad">${ic("x")}</div><h2>${t.fail}</h2><p>${e[0]}</p><p class="sub">${e[1]}</p><br><button class="btn" data-act="disconnect">${t.retry}</button></div>`}
+ if(s==="connected"||s==="reconnecting"){const live=s==="connected";return `<div class="card status"><div class="o ${live?"ok":""}">${ic(live?"ok":"clock")}</div><h2>${live?t.okTitle:t.recon}</h2><p class="sub">${esc(S.host||"")} <bdi>${esc(num(S.hostIp||""))}</bdi></p></div>
+  <div class="card"><div class="stats"><div class="stat"><span class="sub">${t.down}</span><b id="rd"></b></div><div class="stat"><span class="sub">${t.up}</span><b id="ru"></b></div><div class="stat"><span class="sub">${t.ping}</span><b id="pg"></b></div><div class="stat"><span class="sub">${t.time}</span><b id="du"></b></div></div><canvas class="ch" id="ch" width="700" height="80"></canvas></div>
+  ${S.denied>0?`<div class="note">${t.denied}</div>`:""}${S.proxySet?"":`<div class="note">${t.manual} <bdi>127.0.0.1:${S.port}</bdi></div>`}${testRes?testHTML():""}
+  <button class="btn soft" data-act="test" ${testing?"disabled":""}>${testing?t.testing:t.test}</button> <button class="btn red" data-act="disconnect">${t.disconnect}</button>`}
+ const camOff=hasCam===false;
+ return `<h1>${t.doReceive}</h1><p class="sub mb">${t.radarHint}</p>
+ <div class="radar"><span class="wave"></span><span class="wave"></span>${[150,260,380].map(d=>`<span class="ring" style="width:${d}px;height:${d}px"></span>`).join("")}<span class="me">${ic("pc")}</span><div id="peers"></div><p id="radarmsg">${t.radar}</p></div>
+ ${hasLast?`<div class="card row"><div><b>${t.last} ${esc(lastName)}</b></div><div><button class="btn sm" data-act="last">${t.connect}</button> <button class="btn sm soft" data-act="forget">${t.forget}</button></div></div>`:""}
+ <h2>${t.notFound}</h2><div class="grid2">
+  <div class="card"><h2>${t.qr}</h2><p class="sub mb">${camOff?t.noCam:t.qrHint}</p><video id="cam" hidden playsinline muted></video><div id="camerr"></div><button class="btn w soft" id="cambtn" data-act="cam" ${camOff?"disabled":""}>${t.openCam}</button></div>
+  <div class="card"><h2>${t.code}</h2><p class="sub mb">${t.codeHint}</p><input type="text" class="code" inputmode="numeric" maxlength="8" data-f="code" value="${esc(form.code)}" aria-label="${t.codeHint}">
+   ${form.ipOpen?`<input type="text" data-f="ip" value="${esc(form.ip)}" placeholder="${t.ipOpt}">`:""}<button class="btn w" data-act="code">${t.connect}</button>${form.ipOpen?"":`<button class="link" data-act="openIp">${t.moreIp}</button>`}</div></div>
+ <p style="margin-top:12px"><button class="link" data-act="openLink">${t.moreLink}</button></p>
+ ${form.linkOpen?`<div class="card"><input type="text" data-f="uri" value="${esc(form.uri)}" placeholder="${t.linkPh}"><button class="btn" data-act="link">${t.connect}</button></div>`:""}<div id="cerr"></div>`}
+
+function testHTML(){const t=T(),r=testRes;return r.ok?`<div class="note ok"><b>${t.testOk}</b><br>${t.exit}: <bdi>${esc(num(r.exitIp||""))}</bdi>${r.mbps?` · ${t.speed}: ${num(r.mbps.toFixed(1))} ${t.mbps}`:""}</div>`:`<div class="note bad">${t.testNo}</div>`}
+
+function qrSVG(text){const q=qrcode(0,"M");q.addData(unescape(encodeURIComponent(text)));q.make();return q.createSvgTag({scalable:true,margin:0})}
+function shareHTML(){const t=T();
+ const head=`<h1>${t.doShare}</h1><p class="sub mb">${t.shareIntro}</p>`;
+ if(["connecting","connected","reconnecting"].includes(state()))return head+`<div class="note">${t.busyRecv}</div><button class="btn red" data-act="disconnect">${t.disconnect}</button>`;
+ const vpn=SH.via==="adapter"?t.viaAdapter:SH.via==="proxy"?t.viaProxy:t.viaDirect;
+ const checks=`<div class="card"><div class="row"><div><b>${t.chkNet}</b><div class="sub">${t.chkNetD}</div></div><button class="btn sm soft" data-open="hotspot">${t.hotspot}</button></div>
+  <div class="row"><div><b>${t.chkVpn}</b><div class="sub">${vpn}</div></div><span class="cap ${SH.via==="direct"?"warn":""}" style="background:var(--bg)"><i></i></span></div></div>`;
+ if(!SH.on)return head+checks+(SH.error?`<div class="note bad">${t.portBusy}</div><button class="btn soft" data-act="newcode">${t.newCode}</button> `:"")+`<button class="btn" data-act="start">${ic("share")}${t.start}</button><p class="sub" style="margin-top:10px">${t.firewall}</p>`;
+ const dev=SH.devices.map(d=>`<div class="row"><div><b>${esc(d.name)}</b><div class="sub">${d.pending?t.wants:`<bdi>${num(esc(d.ip))}</bdi> · ${t.down} ${fmtB(d.down)} · ${t.up} ${fmtB(d.up)}`}</div></div><div style="white-space:nowrap">${d.pending?`<button class="btn sm" data-dev="allow" data-id="${esc(d.id)}">${t.allow}</button> <button class="btn sm red" data-dev="deny" data-id="${esc(d.id)}">${t.deny}</button>`:`<button class="btn sm ${d.blocked?"soft":"red"}" data-dev="${d.blocked?"unblock":"block"}" data-id="${esc(d.id)}">${d.blocked?t.unblock:t.block}</button>`}</div></div>`).join("");
+ const sel=SH.addrs.length>1?`<select id="addr" aria-label="${t.address}">${SH.addrs.map(a=>`<option value="${a.ip}" ${SH.uri&&SH.uri.includes("ip="+a.ip+"&")?"selected":""}>${netName(a.name)} — ${num(a.ip)}</option>`).join("")}</select>`:`<bdi>${SH.addrs[0]?num(SH.addrs[0].ip):t.netNo}</bdi>`;
+ return head+`<div class="grid2 mb"><div class="card center"><h2>${t.qrTitle}</h2>${SH.uri?`<div class="qr">${qrSVG(SH.uri)}</div><p class="sub">${t.qrScan}</p><button class="link" data-copy="uri">${t.copyLink}</button>`:`<p class="sub">${t.netNo}</p>`}</div>
+  <div class="card center"><h2>${t.codeTitle}</h2><div class="digits">${[...SH.code].map(c=>`<b>${num(c)}</b>`).join("")}</div><p class="sub mb">${t.codeSay}</p><button class="btn sm soft" data-copy="code">${t.copy}</button> <button class="btn sm soft" data-act="newcode">${t.newCode}</button></div></div>
+  <div class="card row"><div><b>${t.address}</b></div>${sel}</div>
+  <div class="card"><h2>${t.devices}</h2>${dev||`<p class="sub">${t.noDevices}</p>`}</div>${SH.via==="direct"?`<div class="note">${t.viaDirect}</div>`:""}<button class="btn red" data-act="stopShare">${t.stop}</button>`}
+
+function guideHTML(){const t=T(),g=G[cfg.lang];
+ return `<h1>${t.guide}</h1><div class="tabs">${["pp","pc","cp","cc"].map(k=>`<button class="${gmode===k?"on":""}" data-g="${k}">${t.m[k][0]}</button>`).join("")}</div>
+ ${g[gmode].map(([a,b,p],i)=>`<div class="card step"><div><h3><i>${num(i+1)}</i>${a}</h3><p>${b}</p></div><img class="${p.slice(0,2)}" src="/img/${p}-${cfg.lang}.webp" alt="${a}"></div>`).join("")}
+ <div class="card"><h2>${t.problems}</h2>${g.problems.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("")}</div>`}
+
+function setHTML(){const t=T();
+ const sw=(k,a,b)=>`<div class="row"><div><b>${a}</b>${b?`<div class="sub">${b}</div>`:""}</div><input type="checkbox" class="sw" data-set="${k}" ${cfg[k]?"checked":""} aria-label="${a}"></div>`;
+ const sel=(k,a,o)=>`<div class="row"><b>${a}</b><select data-set="${k}" aria-label="${a}">${Object.entries(o).map(([v,n])=>`<option value="${v}" ${cfg[k]===v?"selected":""}>${n}</option>`).join("")}</select></div>`;
+ return `<h1>${t.set}</h1><div class="card"><h2>${t.conn}</h2>${sw("setProxy",t.proxy)}${sw("autoReconnect",t.auto)}<div class="row"><b>${t.port}</b><input type="text" data-set="localPort" value="${cfg.localPort}" style="width:110px;margin:0" aria-label="${t.port}"></div></div>
+ <div class="card"><h2>${t.shr}</h2>${sw("autoApprove",t.approve,t.approveD)}${sw("allowLan",t.lan,t.lanD)}</div>
+ <div class="card"><h2>${t.look}</h2>${sel("lang",t.lang,{fa:"فارسی",en:"English"})}${sel("theme",t.theme,t.themes)}</div>
+ <div class="card"><div class="row"><b>${t.report}</b><button class="btn sm soft" data-act="report">${t.save}</button></div><div class="row"><span class="sub">${t.ver} ${num(VER)}</span><button class="btn sm red" data-act="quit">${t.quit}</button></div></div>`}
+
+/* Rebuild the page only when something visible changed, so typing, the camera and open sections survive the 1 s updates. */
+function render(){
+ const key=JSON.stringify([view,cfg,gmode,testing,testRes,form.ipOpen,form.linkOpen,
+  view==="home"?[nets.length>0,SH.via,hasCam,hasBt]:view==="share"?[SH,state()]:view==="receive"?[state(),S&&S.stage,S&&S.error,S&&S.denied>0,SH.on,hasCam,hasLast,lastName]:0]);
+ if(key!==rendered){rendered=key;stopCam();$("#main").innerHTML={home:homeHTML,share:shareHTML,receive:receiveHTML,guide:guideHTML,set:setHTML}[view]();drawPeers()}
+ live()}
+function live(){if(view!=="receive"||!$("#rd"))return;const t=T(),f=v=>fmtB(v)+"/"+(cfg.lang==="fa"?"ث":"s");
+ $("#rd").textContent=f(rate.down);$("#ru").textContent=f(rate.up);$("#pg").textContent=num(S.latencyMs)+" "+t.ms;$("#du").textContent=dur(Math.max(0,Math.floor(Date.now()/1000)-(S.since||0)));
+ const c=$("#ch"),x=c.getContext("2d"),w=c.width,h=c.height;x.clearRect(0,0,w,h);const max=Math.max(4096,...hist);x.beginPath();hist.forEach((v,i)=>{const px=w*(i+60-hist.length)/59,py=h-3-(h-6)*v/max;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle="#1B7CF6";x.lineWidth=2.5;x.stroke()}
+function drawPeers(){const el=$("#peers");if(!el)return;const spots=[[22,30],[76,28],[18,68],[80,66],[50,16],[36,82]];
+ el.innerHTML=peers.slice(0,6).map((p,i)=>`<button class="peer" style="left:${spots[i][0]}%;top:${spots[i][1]}%" data-peer="${i}"><span>${esc((p.name||"?")[0].toUpperCase())}</span>${esc(p.name||p.ip)}</button>`).join("");
+ $("#radarmsg").style.display=peers.length?"none":""}
+let scanning=false;
+async function scan(){if(scanning||view!=="receive"||state()!=="idle"||SH.on||document.hidden)return;scanning=true;try{const r=await(await api("/api/radar")).json();peers=r.found||[];drawPeers()}catch(e){}scanning=false}
+setInterval(scan,2500);
+
+/* ── actions ── */
+function modal(html){const m=$("#modal");m.innerHTML=`<div class="card" role="dialog" aria-modal="true">${html}</div>`;m.className="on"}
+const closeModal=()=>{$("#modal").className=""};
+async function connect(body){const r=await api("/api/connect",body);if(!r.ok){const e=$("#cerr");if(e)e.innerHTML=`<div class="note bad">${T().badInput}</div>`}else closeModal()}
+async function share(body){await api("/api/share",body)}
+async function stopShare(){await share({action:"stop"});const t=T();modal(`<h2>${t.stopped}</h2><p class="sub mb">${t.stoppedD}</p><button class="btn w soft mb" data-open="hotspot">${t.hotspot}</button><button class="btn w soft mb" data-open="bluetooth">${t.btSet}</button><button class="btn w" data-act="close">${t.done}</button>`)}
+const ACT={
+ start:()=>share({action:"start"}),newcode:()=>share({action:"newcode"}),stopShare,close:closeModal,
+ disconnect:()=>{testRes=null;api("/api/disconnect")},last:()=>connect({last:true}),forget:()=>api("/api/forget"),
+ code:()=>connect({code:form.code,ip:form.ip}),link:()=>connect({uri:form.uri}),
+ openIp:()=>{form.ipOpen=true;render()},openLink:()=>{form.linkOpen=!form.linkOpen;render()},
+ peerGo:()=>connect({code:$("#pcode").value,ip:$("#pcode").dataset.ip}),
+ cam:()=>stream?stopCam():startCam(),quit:()=>api("/api/quit"),
+ test:async()=>{testing=true;testRes=null;render();try{testRes=await(await api("/api/test")).json()}catch(e){testRes={ok:false}}testing=false;render()},
+ report:async()=>{const r=await fetch("/api/report",{headers:{"X-HS-Token":TOKEN}}),a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download="HotShare-report.txt";a.click()}};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,t=T();
+ if(d.go)go(d.go);
+ else if(d.act)ACT[d.act]();
+ else if(d.open)api("/api/open",{what:d.open});
+ else if(d.g){gmode=d.g;render()}
+ else if(d.dev)share({action:d.dev,id:d.id});
+ else if(d.copy){navigator.clipboard.writeText(d.copy==="code"?SH.code:SH.uri);const old=b.textContent;b.textContent=t.copied;setTimeout(()=>b.textContent=old,1200)}
+ else if(d.mode){if(d.mode==="pc")go("receive");else if(d.mode==="cp")go("share");else if(d.mode==="pp"){gmode="pp";go("guide")}
+   else modal(`<h2>${t.m.cc[0]}</h2><p class="sub mb">${t.m.cc[1]}</p><button class="btn w mb" data-go="share">${t.doShare}</button><button class="btn w soft" data-go="receive">${t.doReceive}</button>`)}
+ else if(d.peer!==undefined){const p=peers[+d.peer];modal(`<h2>${esc(p.name||p.ip)}</h2><p class="sub mb">${t.codeFor}</p><input type="text" class="code" id="pcode" inputmode="numeric" maxlength="8" data-ip="${esc(p.ip)}"><button class="btn w mb" data-act="peerGo">${t.connect}</button><button class="btn w soft" data-act="close">${t.cancel}</button><div id="cerr"></div>`);$("#pcode").focus()}
+ if(d.go)closeModal()});
+document.addEventListener("input",e=>{const f=e.target.dataset.f;if(f)form[f]=e.target.value});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if(e.key==="Enter"){if(e.target.id==="pcode")ACT.peerGo();else if(["code","ip"].includes(e.target.dataset.f))ACT.code();else if(e.target.dataset.f==="uri")ACT.link()}});
+document.addEventListener("change",async e=>{const el=e.target;if(el.id==="addr")return share({action:"address",ip:el.value});const k=el.dataset.set;if(!k)return;
+ const v=el.type==="checkbox"?el.checked:k==="localPort"?+el.value:el.value;await api("/api/settings",{[k]:v});cfg[k]=v;applyLook();nav();rendered="";render()});
+
+/* ── camera: use it only if the computer really has one ── */
+async function detect(){try{hasCam=(await navigator.mediaDevices.enumerateDevices()).some(d=>d.kind==="videoinput")}catch(e){hasCam=false}
+ try{hasBt=navigator.bluetooth?await navigator.bluetooth.getAvailability():null}catch(e){hasBt=null}render()}
+navigator.mediaDevices?.addEventListener?.("devicechange",detect);
+async function startCam(){const t=T(),err=$("#camerr");err.innerHTML="";
+ try{stream=await navigator.mediaDevices.getUserMedia({video:true})}catch(e){err.innerHTML=`<div class="note bad">${e&&e.name==="NotFoundError"?t.noCam:t.camDenied} <button class="link" data-open="camera">${t.openCamSet}</button></div>`;return}
+ const v=$("#cam");if(!v){stopCam();return}v.srcObject=stream;v.hidden=false;await v.play();$("#cambtn").textContent=t.stopCam;
+ const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+ camTimer=setInterval(()=>{if(!v.videoWidth)return;const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+  const c=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"dontInvert"});if(c&&/^hotshare:\/\//i.test(c.data)){stopCam();connect({uri:c.data})}},150)}
+function stopCam(){if(camTimer){clearInterval(camTimer);camTimer=null}if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}const v=$("#cam");if(v){v.hidden=true;v.srcObject=null}const b=$("#cambtn");if(b)b.textContent=T().openCam}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam()});
+
+let first=true;
+new EventSource("/api/events?t="+TOKEN).onmessage=e=>{const d=JSON.parse(e.data),old=JSON.stringify([cfg.lang,cfg.theme]);
+ S=d.state;SH=d.share;Object.assign(cfg,d.settings);hasLast=d.hasLast;lastName=d.lastName;VER=d.version;DEV=d.device;if(!first&&!d.nets)nets=[];if(d.nets)nets=Array(d.nets);
+ if(S.s==="connected"){const now=Date.now();if(prev&&now-prev.t>300){const dt=(now-prev.t)/1000;rate={down:Math.max(0,(S.down-prev.down)/dt),up:Math.max(0,(S.up-prev.up)/dt)};hist.push(rate.down);if(hist.length>60)hist.shift()}if(!prev||now-prev.t>300)prev={t:now,up:S.up,down:S.down}}else{prev=null;hist=[];rate={up:0,down:0}}
+ if(first){first=false;applyLook();nav();detect()}else if(old!==JSON.stringify([cfg.lang,cfg.theme])){applyLook();nav()}
+ if(view==="share"&&SH.devices.some(x=>x.pending))$("#modal").className="";
+ render()};
+</script>
+</body>
+</html>
