@@ -1,0 +1,7 @@
+build/
+.gradle/
+local.properties
+windows/installer/payload/*.gz
+app/src/main/jni/hev-socks5-tunnel/
+dist/
+app/src/main/assets/HotShare-Setup.exe
