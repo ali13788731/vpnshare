@@ -1,9 +1,0 @@
-idle: دریافت اینترنت VPNاینترنت VPN یک گوشی HotShare را روی این کا
-code tab has input: true
-connecting: در حال اتصال…پیدا کردن گوشیبررسی کدساخت مسیر و تنظ
-connected: اینترنت VPN فعال استAli · 192.168.43.xدانلود0 B/sآپلود0 B/sتأخیر35 ms مدت اتصال0
-reconnecting: اتصال مجددAli ارتباط با گوشی قطع شد؛ تلاش مجدد (مرحله 2). تا برقراری م
-failed: خطاعلت: کد اشتباه است یا میزبان کدش را عوض کرده.راه‌حل: کد جدید را از صفحه‌ی گوشی میزبان ب
-guide search 'dns' sections: 1
-settings en: Connection
-NO RUNTIME ERRORS
