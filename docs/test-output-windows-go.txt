@@ -1,0 +1,16 @@
+=== RUN   TestPairing
+--- PASS: TestPairing (0.00s)
+=== RUN   TestProbeAndBridge
+--- PASS: TestProbeAndBridge (0.22s)
+=== RUN   TestConnectorLifecycle
+--- PASS: TestConnectorLifecycle (2.17s)
+=== RUN   TestCrashRecovery
+--- PASS: TestCrashRecovery (0.00s)
+=== RUN   TestReconnectAfterHostRestart
+--- PASS: TestReconnectAfterHostRestart (13.17s)
+=== RUN   TestOwnerDeniesDevice
+--- PASS: TestOwnerDeniesDevice (0.21s)
+=== RUN   TestBroadcastDiscovery
+--- PASS: TestBroadcastDiscovery (1.67s)
+PASS
+ok  	hotshare	17.453s
